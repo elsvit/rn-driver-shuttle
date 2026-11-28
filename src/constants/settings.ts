@@ -1,3 +1,6 @@
-import { Appearance } from 'react-native';
+import { Appearance, Platform } from 'react-native';
+
+export const IS_IOS = Platform.OS === 'ios';
+export const IS_ANDROID = Platform.OS === 'android';
 
 export const isDark = Appearance.getColorScheme() === 'dark'; // 'light' | 'dark' | null | undefined;
