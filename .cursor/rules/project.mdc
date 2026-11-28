@@ -1,0 +1,13 @@
+---
+description: rn-driver-shuttle project rules
+alwaysApply: true
+---
+
+# rn-driver-shuttle Rules
+
+- Use TypeScript.
+- Use existing project dependencies whenever possible.
+- Do not use `any` unless absolutely necessary.
+- Do not modify unrelated code.
+- Follow the existing project architecture.
+- Keep business logic out of UI components.

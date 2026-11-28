@@ -1,0 +1,21 @@
+---
+description: Use shared UI components from src/components/ui
+alwaysApply: true
+---
+
+# UI components
+
+Build screens with the shared components in `src/components/ui`. Do not recreate buttons, inputs, selects, switches, or toasts inline.
+
+- `Button` for actions
+- `IconButton` for icon-only actions
+- `Text` for text
+- `TextInput` for text fields
+- `Select` for a single choice from a list
+- `Checkbox` and `Switch` for boolean fields
+- `BottomTab` for tab items; pass SVG icon components
+- `Loading` for loading states
+- `AppToast` for toasts
+- `Space` for spacing
+
+Use theme colors from `~/styles` (`Colors`, `palette`). Do not hardcode hex colors in screens.
