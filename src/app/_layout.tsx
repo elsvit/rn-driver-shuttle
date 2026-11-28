@@ -1,11 +1,43 @@
+import { useEffect, useState } from 'react';
+
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Stack } from 'expo-router';
 import { PaperProvider } from 'react-native-paper';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { Provider } from 'react-redux';
+import { Provider, useDispatch } from 'react-redux';
 
+import { Loading } from '~/components/ui/Loading';
+import { readAppSession } from '~/services/session';
 import { store } from '~/store';
+import { hydrateAppSession } from '~/store/auth';
 import { paperTheme } from '~/styles';
+
+function AppNavigator() {
+  const dispatch = useDispatch();
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    void readAppSession().then(session => {
+      dispatch(hydrateAppSession(session));
+      setHydrated(true);
+    });
+  }, [dispatch]);
+
+  if (!hydrated) {
+    return <Loading />;
+  }
+
+  return (
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="index" options={{ animation: 'none' }} />
+      <Stack.Screen name="onboarding" options={{ animation: 'none' }} />
+      <Stack.Screen name="login" />
+      <Stack.Screen name="signup" />
+      <Stack.Screen name="(tabs)" />
+      <Stack.Screen name="more" />
+    </Stack>
+  );
+}
 
 export default function RootLayout() {
   return (
@@ -17,11 +49,7 @@ export default function RootLayout() {
             icon: props => <MaterialCommunityIcons {...props} />,
           }}
         >
-          <Stack screenOptions={{ headerShown: false }}>
-            <Stack.Screen name="index" options={{ animation: 'none' }} />
-            <Stack.Screen name="(tabs)" />
-            <Stack.Screen name="more" />
-          </Stack>
+          <AppNavigator />
         </PaperProvider>
       </SafeAreaProvider>
     </Provider>

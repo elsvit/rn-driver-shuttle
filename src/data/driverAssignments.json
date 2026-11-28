@@ -3,6 +3,7 @@
     "id": "drv-014",
     "name": "Test Driver",
     "email": "driver@example.com",
+    "phone": "+34600111222",
     "avatarUrl": "https://via.placeholder.com/150"
   },
   "assignments": [

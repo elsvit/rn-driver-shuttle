@@ -10,7 +10,7 @@ export default function InboxTab() {
   const listBottomPadding = useTabScreenListBottomPadding();
 
   return (
-    <Screen title="Inbox">
+    <Screen title="Inbox" showAccount>
       <ScrollView
         contentContainerStyle={[
           styles.content,

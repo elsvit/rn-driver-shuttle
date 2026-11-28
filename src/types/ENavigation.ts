@@ -6,6 +6,9 @@ export enum EMainTabs {
 }
 
 export enum EScreens {
+  Onboarding = '/onboarding',
+  Login = '/login',
+  SignUp = '/signup',
   Settings = '/more/settings',
   Notifications = '/more/notifications',
   HelpCenter = '/more/help-center',

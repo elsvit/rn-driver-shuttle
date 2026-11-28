@@ -6,4 +6,7 @@ declare module '*.svg' {
   export default content;
 }
 declare module '*.png';
-declare module '*.jpg';
+declare module '*.jpg' {
+  const content: number;
+  export default content;
+}

@@ -1,7 +1,8 @@
 import type { ComponentType } from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { useRouter } from 'expo-router';
+import { useDispatch } from 'react-redux';
 
 import {
   HelpCenterIcon,
@@ -11,8 +12,12 @@ import {
 import { Screen } from '~/components/blocks/Screen';
 import { MoreItem } from '~/components/more';
 import type { BottomTabSvgProps } from '~/components/ui/BottomTab';
+import { Button } from '~/components/ui/Button';
 import { useTabScreenListBottomPadding } from '~/hooks/useTabBarBottomInset';
-import { spacing } from '~/styles';
+import { clearStoredSession } from '~/services/session';
+import { clearAssignments } from '~/store/assignments';
+import { clearDriver, clearSession } from '~/store/auth';
+import { Colors, spacing } from '~/styles';
 import { EScreens } from '~/types/ENavigation';
 
 const MORE_ITEMS: {
@@ -31,32 +36,67 @@ const MORE_ITEMS: {
 
 export default function MoreTab() {
   const router = useRouter();
+  const dispatch = useDispatch();
   const listBottomPadding = useTabScreenListBottomPadding();
 
+  const handleLogout = () => {
+    dispatch(clearSession());
+    dispatch(clearDriver());
+    dispatch(clearAssignments());
+    void clearStoredSession();
+    router.replace(EScreens.Login);
+  };
+
   return (
-    <Screen title="More">
-      <ScrollView
-        contentContainerStyle={[
-          styles.content,
-          { paddingBottom: listBottomPadding },
-        ]}
-      >
-        {MORE_ITEMS.map(item => (
-          <MoreItem
-            key={item.href}
-            title={item.title}
-            Icon={item.Icon}
-            onPress={() => router.push(item.href)}
-          />
-        ))}
-      </ScrollView>
+    <Screen title="More" showAccount>
+      <View style={styles.body}>
+        <ScrollView contentContainerStyle={styles.content}>
+          {MORE_ITEMS.map(item => (
+            <MoreItem
+              key={item.href}
+              title={item.title}
+              Icon={item.Icon}
+              onPress={() => router.push(item.href)}
+            />
+          ))}
+        </ScrollView>
+        <View style={[styles.logout, { paddingBottom: listBottomPadding }]}>
+          <Button
+            mode="text"
+            buttonColor="transparent"
+            textColor={Colors.red600}
+            style={styles.logoutButton}
+            contentStyle={styles.logoutContent}
+            labelStyle={styles.logoutLabel}
+            onPress={handleLogout}
+          >
+            Log out
+          </Button>
+        </View>
+      </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  body: {
+    flex: 1,
+  },
   content: {
     paddingHorizontal: spacing(4),
     gap: spacing(2),
+  },
+  logout: {
+    alignItems: 'center',
+  },
+  logoutButton: {
+    minWidth: 0,
+  },
+  logoutContent: {
+    height: 40,
+  },
+  logoutLabel: {
+    marginVertical: 0,
+    lineHeight: 22,
   },
 });

@@ -16,7 +16,7 @@ export default function TripTab() {
   const trip = getCurrentAssignment(assignments);
 
   return (
-    <Screen title="Trip">
+    <Screen title="Trip" showAccount>
       {trip ? (
         <ScrollView
           contentContainerStyle={[
