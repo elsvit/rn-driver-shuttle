@@ -1,0 +1,48 @@
+export enum EAssignmentStatus {
+  NotStarted = 'not_started',
+  InProgress = 'in_progress',
+  Completed = 'completed',
+  Cancelled = 'cancelled',
+}
+
+export interface IDriver {
+  id: string;
+  name: string;
+  email: string;
+}
+
+export interface IAssignmentBus {
+  plate: string;
+  seats: number;
+}
+
+export interface IAssignmentEndpoint {
+  time: string; // ISO 8601
+  place: string;
+}
+
+export interface IAssignmentItineraryStop {
+  time: string; // HH:mm
+  stop: string;
+}
+
+export interface IAssignment {
+  id: string;
+  driverId: string;
+  type: string;
+  client: string;
+  bus: IAssignmentBus;
+  start: IAssignmentEndpoint;
+  end: IAssignmentEndpoint;
+  passengers: number;
+  itinerary: IAssignmentItineraryStop[];
+  status: EAssignmentStatus;
+  statusHistory: EAssignmentStatus[];
+  changeNotice: string | null;
+  updatedAt: string; // ISO 8601
+}
+
+export interface IDriverAssignments {
+  driver: IDriver;
+  assignments: IAssignment[];
+}
