@@ -3,11 +3,14 @@ import { EAssignmentStatus, type IAssignment } from '~/types/IAssignmet';
 export type AssignmentDateSection = {
   title: string;
   date: string;
+  isToday: boolean;
+  isTomorrow: boolean;
   data: IAssignment[];
 };
 
 const STATUS_LABEL: Record<EAssignmentStatus, string> = {
   [EAssignmentStatus.NotStarted]: 'Not started',
+  [EAssignmentStatus.Selected]: 'Selected',
   [EAssignmentStatus.InProgress]: 'In progress',
   [EAssignmentStatus.Completed]: 'Completed',
   [EAssignmentStatus.Cancelled]: 'Cancelled',
@@ -16,7 +19,8 @@ const STATUS_LABEL: Record<EAssignmentStatus, string> = {
 export const assignmentStatusLabel = (status: EAssignmentStatus) =>
   STATUS_LABEL[status];
 
-export const assignmentClockTime = (isoTime: string) => isoTime.slice(11, 16);
+export const assignmentClockTime = (isoTime?: string) =>
+  isoTime ? isoTime.slice(11, 16) : '';
 
 export const groupAssignmentsByDate = (
   assignments: IAssignment[],
@@ -32,9 +36,14 @@ export const groupAssignmentsByDate = (
       groups.set(date, items);
     });
 
+  const today = dateKey();
+  const tomorrow = dateKey(1);
+
   return [...groups.entries()].map(([date, data]) => ({
     title: formatDateTitle(date),
     date,
+    isToday: date === today,
+    isTomorrow: date === tomorrow,
     data,
   }));
 };
@@ -48,6 +57,18 @@ export const getCurrentAssignment = (assignments: IAssignment[]) =>
   ) ??
   assignments[0] ??
   null;
+
+export const isAssignmentToday = (isoTime: string) =>
+  isoTime.slice(0, 10) === dateKey();
+
+const dateKey = (offsetDays = 0) => {
+  const date = new Date();
+  date.setDate(date.getDate() + offsetDays);
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+
+  return `${date.getFullYear()}-${month}-${day}`;
+};
 
 const formatDateTitle = (isoDate: string) => {
   const [year, month, day] = isoDate.split('-').map(Number);

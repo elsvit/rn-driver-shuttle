@@ -1,22 +1,98 @@
-import { ScrollView, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { useSelector } from 'react-redux';
+import { useRouter } from 'expo-router';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { Screen } from '~/components/blocks/Screen';
 import { TripDetails } from '~/components/trip';
 import { Text } from '~/components/ui/Text';
 import { useTabScreenListBottomPadding } from '~/hooks/useTabBarBottomInset';
-import { selectAssignments } from '~/store/assignments';
+import { selectAssignments, updateAssignmentStatus } from '~/store/assignments';
+import { clearTrip, endTrip, markTripStarted, selectTrip } from '~/store/trip';
 import { Colors, spacing } from '~/styles';
-import { getCurrentAssignment } from '~/utils/assignments';
+import { EScreens } from '~/types/ENavigation';
+import { EAssignmentStatus } from '~/types/IAssignmet';
 
 export default function TripTab() {
+  const dispatch = useDispatch();
+  const router = useRouter();
   const listBottomPadding = useTabScreenListBottomPadding();
+  const trip = useSelector(selectTrip);
   const assignments = useSelector(selectAssignments);
-  const trip = getCurrentAssignment(assignments);
+  const isCompleted =
+    assignments.find(item => item.id === trip?.assignmentId)?.status ===
+    EAssignmentStatus.Completed;
+
+  const openCompletedTrip = () => {
+    if (!trip) {
+      return;
+    }
+
+    router.push({
+      pathname: EScreens.CompletedTrip,
+      params: { id: trip.assignmentId },
+    });
+  };
+
+  const handleCancel = () => {
+    if (!trip) {
+      return;
+    }
+
+    if (isCompleted || trip.donePressed) {
+      return;
+    }
+
+    dispatch(
+      updateAssignmentStatus({
+        id: trip.assignmentId,
+        status: EAssignmentStatus.NotStarted,
+      }),
+    );
+    dispatch(clearTrip());
+    router.navigate('/(tabs)/assignments');
+  };
+
+  const handleStart = () => {
+    if (!trip) {
+      return;
+    }
+
+    if (isCompleted) {
+      openCompletedTrip();
+      return;
+    }
+
+    dispatch(markTripStarted());
+    dispatch(
+      updateAssignmentStatus({
+        id: trip.assignmentId,
+        status: EAssignmentStatus.InProgress,
+      }),
+    );
+  };
+
+  const handleEndTrip = () => {
+    if (!trip) {
+      return;
+    }
+
+    if (!isCompleted) {
+      dispatch(endTrip());
+      dispatch(
+        updateAssignmentStatus({
+          id: trip.assignmentId,
+          status: EAssignmentStatus.Completed,
+        }),
+      );
+      dispatch(clearTrip());
+    }
+
+    openCompletedTrip();
+  };
 
   return (
-    <Screen title="Trip" showAccount>
+    <Screen title="Ongoing Trip" showAccount>
       {trip ? (
         <ScrollView
           contentContainerStyle={[
@@ -25,10 +101,19 @@ export default function TripTab() {
           ]}
           showsVerticalScrollIndicator={false}
         >
-          <TripDetails trip={trip} />
+          <TripDetails
+            trip={trip}
+            locked={isCompleted}
+            onLocked={openCompletedTrip}
+            onCancel={handleCancel}
+            onStart={handleStart}
+            onEndTrip={handleEndTrip}
+          />
         </ScrollView>
       ) : (
-        <Text style={styles.empty}>No current trip.</Text>
+        <View style={styles.empty}>
+          <Text style={styles.emptyText}>No trip selected yet.</Text>
+        </View>
       )}
     </Screen>
   );
@@ -39,7 +124,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing(4),
   },
   empty: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
     paddingHorizontal: spacing(4),
+  },
+  emptyText: {
+    textAlign: 'center',
     color: Colors.grey500,
   },
 });

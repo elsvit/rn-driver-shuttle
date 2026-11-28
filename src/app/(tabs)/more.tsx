@@ -15,8 +15,10 @@ import type { BottomTabSvgProps } from '~/components/ui/BottomTab';
 import { Button } from '~/components/ui/Button';
 import { useTabScreenListBottomPadding } from '~/hooks/useTabBarBottomInset';
 import { clearStoredSession } from '~/services/session';
+import { persistor } from '~/store';
 import { clearAssignments } from '~/store/assignments';
 import { clearDriver, clearSession } from '~/store/auth';
+import { clearTrip } from '~/store/trip';
 import { Colors, spacing } from '~/styles';
 import { EScreens } from '~/types/ENavigation';
 
@@ -43,6 +45,8 @@ export default function MoreTab() {
     dispatch(clearSession());
     dispatch(clearDriver());
     dispatch(clearAssignments());
+    dispatch(clearTrip());
+    void persistor.flush();
     void clearStoredSession();
     router.replace(EScreens.Login);
   };

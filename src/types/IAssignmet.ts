@@ -1,5 +1,6 @@
 export enum EAssignmentStatus {
   NotStarted = 'not_started',
+  Selected = 'selected',
   InProgress = 'in_progress',
   Completed = 'completed',
   Cancelled = 'cancelled',
@@ -30,6 +31,17 @@ export interface IAssignmentItineraryStop {
   stopId: string;
 }
 
+export enum EAssignmentStopStatus {
+  Done = 'done',
+  Skipped = 'skipped',
+  NotCompleted = 'not_completed',
+}
+
+export interface IAssignmentStopHistory {
+  stopId: string;
+  status: EAssignmentStopStatus;
+}
+
 export interface IAssignment {
   id: string;
   driverId: string;
@@ -41,7 +53,7 @@ export interface IAssignment {
   passengers: number;
   itinerary: IAssignmentItineraryStop[];
   status: EAssignmentStatus;
-  statusHistory: EAssignmentStatus[];
+  statusHistory: IAssignmentStopHistory[];
   changeNotice: string | null;
   updatedAt: string; // ISO 8601
 }

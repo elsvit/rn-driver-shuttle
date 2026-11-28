@@ -9,7 +9,9 @@ import {
 } from '~/store/common';
 import type { IError } from '~/types/IError';
 
-type SagaWorker = (action: PayloadAction<undefined>) => Generator;
+type SagaWorker<Payload = undefined> = (
+  action: PayloadAction<Payload>,
+) => Generator;
 
 const toError = (error: unknown): IError => {
   if (error instanceof Error) {
@@ -19,13 +21,13 @@ const toError = (error: unknown): IError => {
   return { code: 'unknown', message: 'Something went wrong' };
 };
 
-export const takeLatestWithFetchable = (
+export const takeLatestWithFetchable = <Payload = undefined>(
   actionType: ActionApiT,
-  saga: SagaWorker,
+  saga: SagaWorker<Payload>,
 ): ForkEffect =>
   takeLatest(
     actionType.type,
-    function* fetchableSaga(action: PayloadAction<undefined>) {
+    function* fetchableSaga(action: PayloadAction<Payload>) {
       try {
         yield put(setLoading({ actionType: actionType.type }));
         yield call(saga, action);
