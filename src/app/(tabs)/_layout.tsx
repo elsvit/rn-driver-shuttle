@@ -3,7 +3,12 @@ import { StyleSheet, View } from 'react-native';
 import { Tabs } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { InboxIcon, MoreIcon, TripIcon, TripsIcon } from '~/assets/svg/tabs';
+import {
+  AssignmentsIcon,
+  InboxIcon,
+  MoreIcon,
+  TripIcon,
+} from '~/assets/svg/tabs';
 import { HapticTab } from '~/components/haptic-tab';
 import { BottomTab, type BottomTabSvg } from '~/components/ui/BottomTab';
 import { IS_ANDROID } from '~/constants/settings';
@@ -28,10 +33,10 @@ const MAIN_TABS: {
   ActiveIcon: BottomTabSvg;
 }[] = [
   {
-    name: EMainTabs.Trips,
-    title: 'Trips',
-    Icon: TripsIcon,
-    ActiveIcon: TripsIcon,
+    name: EMainTabs.Assignments,
+    title: 'Assignments',
+    Icon: AssignmentsIcon,
+    ActiveIcon: AssignmentsIcon,
   },
   {
     name: EMainTabs.Trip,

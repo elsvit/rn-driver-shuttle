@@ -24,7 +24,7 @@ function TabSvg({
   );
 }
 
-export const TripsIcon = (props: BottomTabSvgProps) => (
+export const AssignmentsIcon = (props: BottomTabSvgProps) => (
   <TabSvg
     {...props}
     paths={[

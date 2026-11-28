@@ -6,7 +6,7 @@ export default function HelpCenterScreen() {
   return (
     <Screen title="Help Center" showBack>
       <Text style={{ paddingHorizontal: spacing(4), color: Colors.grey700 }}>
-        Guides for trips, messages, and account help.
+        Guides for assignments, messages, and account help.
       </Text>
     </Screen>
   );
