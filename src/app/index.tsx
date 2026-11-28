@@ -1,10 +1,13 @@
-import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
 
-export default function App() {
+import { StatusBar } from 'expo-status-bar';
+
+import { APP_NAME } from '~/constants/app';
+
+export default function HomeScreen() {
   return (
     <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
+      <Text>Open up src/app/index.tsx to start working on {APP_NAME}!</Text>
       <StatusBar style="auto" />
     </View>
   );
