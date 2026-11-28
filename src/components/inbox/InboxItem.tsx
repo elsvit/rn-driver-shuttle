@@ -1,26 +1,39 @@
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { useDispatch } from 'react-redux';
 
 import { Text } from '~/components/ui/Text';
-import type { InboxMessage } from '~/data/messages';
+import { markMessageRead } from '~/store/inbox';
 import { Colors, spacing } from '~/styles';
+import type { IInboxMessage } from '~/types/IInboxMessage';
 
 type Props = {
-  message: InboxMessage;
+  message: IInboxMessage;
 };
 
-export const InboxItem = ({ message }: Props) => (
-  <View style={styles.card}>
-    <View style={styles.header}>
-      <Text weight="bold" style={styles.title}>
-        {message.title}
-      </Text>
-      <Text variant="bodySmall" style={styles.time}>
-        {message.time}
-      </Text>
-    </View>
-    <Text style={styles.body}>{message.body}</Text>
-  </View>
-);
+export const InboxItem = ({ message }: Props) => {
+  const dispatch = useDispatch();
+
+  return (
+    <Pressable
+      style={styles.card}
+      onPress={() => dispatch(markMessageRead(message.id))}
+    >
+      <View style={styles.header}>
+        <View style={styles.titleRow}>
+          {message.unread ? <View style={styles.unread} /> : null}
+          <Text weight="bold" style={styles.title}>
+            {message.title}
+          </Text>
+        </View>
+        <Text variant="bodySmall" style={styles.time}>
+          {message.time}
+        </Text>
+      </View>
+      <Text style={styles.body}>{message.body}</Text>
+    </Pressable>
+  );
+};
 
 const styles = StyleSheet.create({
   card: {
@@ -35,6 +48,18 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     gap: spacing(2),
+  },
+  titleRow: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing(2),
+  },
+  unread: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: Colors.blue500,
   },
   title: {
     flex: 1,

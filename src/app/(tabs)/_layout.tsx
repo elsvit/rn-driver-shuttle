@@ -2,6 +2,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Tabs } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSelector } from 'react-redux';
 
 import {
   AssignmentsIcon,
@@ -12,13 +13,13 @@ import {
 import { HapticTab } from '~/components/haptic-tab';
 import { BottomTab, type BottomTabSvg } from '~/components/ui/BottomTab';
 import { IS_ANDROID } from '~/constants/settings';
-import { unreadMessageCount } from '~/data/messages';
 import {
   TAB_BAR_CONTENT_HEIGHT,
   TAB_BAR_MIN_PADDING_BOTTOM,
   TAB_BAR_PADDING_TOP,
   useTabBarBottomInset,
 } from '~/hooks/useTabBarBottomInset';
+import { selectUnreadMessageCount } from '~/store/inbox';
 import { Colors } from '~/styles/colors';
 import { EMainTabs } from '~/types/ENavigation';
 
@@ -57,6 +58,41 @@ const MAIN_TABS: {
     ActiveIcon: MoreIcon,
   },
 ];
+
+function MainTabIcon({
+  name,
+  title,
+  Icon,
+  ActiveIcon,
+  focused,
+  compactLabel,
+}: {
+  name: EMainTabs;
+  title: string;
+  Icon: BottomTabSvg;
+  ActiveIcon: BottomTabSvg;
+  focused: boolean;
+  compactLabel: boolean;
+}) {
+  const unreadMessageCount = useSelector(selectUnreadMessageCount);
+
+  return (
+    <BottomTab
+      Icon={Icon}
+      ActiveIcon={ActiveIcon}
+      focused={focused}
+      label={title}
+      compactLabel={compactLabel}
+      activeColor={TAB_ACTIVE_COLOR}
+      inactiveColor={TAB_INACTIVE_COLOR}
+      badge={
+        name === EMainTabs.Inbox && unreadMessageCount > 0
+          ? unreadMessageCount
+          : undefined
+      }
+    />
+  );
+}
 
 function TabBarBackground() {
   const { bottom } = useSafeAreaInsets();
@@ -122,19 +158,13 @@ export default function TabLayout() {
               <HapticTab {...props} testID={`tab-${name}`} />
             ),
             tabBarIcon: ({ focused }) => (
-              <BottomTab
+              <MainTabIcon
+                name={name}
+                title={title}
                 Icon={Icon}
                 ActiveIcon={ActiveIcon}
                 focused={focused}
-                label={title}
                 compactLabel={compactTabLabels}
-                activeColor={TAB_ACTIVE_COLOR}
-                inactiveColor={TAB_INACTIVE_COLOR}
-                badge={
-                  name === EMainTabs.Inbox && unreadMessageCount > 0
-                    ? unreadMessageCount
-                    : undefined
-                }
               />
             ),
           }}

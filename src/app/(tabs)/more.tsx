@@ -18,6 +18,7 @@ import { clearStoredSession } from '~/services/session';
 import { persistor } from '~/store';
 import { clearAssignments } from '~/store/assignments';
 import { clearDriver, clearSession } from '~/store/auth';
+import { clearInbox } from '~/store/inbox';
 import { clearTrip } from '~/store/trip';
 import { Colors, spacing } from '~/styles';
 import { EScreens } from '~/types/ENavigation';
@@ -46,6 +47,7 @@ export default function MoreTab() {
     dispatch(clearDriver());
     dispatch(clearAssignments());
     dispatch(clearTrip());
+    dispatch(clearInbox());
     void persistor.flush();
     void clearStoredSession();
     router.replace(EScreens.Login);

@@ -8,9 +8,11 @@ import { Provider, useDispatch } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 
 import { Loading } from '~/components/ui/Loading';
+import { INBOX_REFRESH_MS } from '~/constants/settings';
 import { readAppSession } from '~/services/session';
 import { persistor, store } from '~/store';
 import { hydrateAppSession } from '~/store/auth';
+import { fetchInbox } from '~/store/inbox';
 import { paperTheme } from '~/styles';
 
 function AppNavigator() {
@@ -20,9 +22,22 @@ function AppNavigator() {
   useEffect(() => {
     void readAppSession().then(session => {
       dispatch(hydrateAppSession(session));
+      dispatch(fetchInbox());
       setHydrated(true);
     });
   }, [dispatch]);
+
+  useEffect(() => {
+    if (!hydrated) {
+      return;
+    }
+
+    const timer = setInterval(() => {
+      dispatch(fetchInbox());
+    }, INBOX_REFRESH_MS);
+
+    return () => clearInterval(timer);
+  }, [dispatch, hydrated]);
 
   if (!hydrated) {
     return <Loading />;

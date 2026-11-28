@@ -26,6 +26,9 @@ import type { IStateAssignments } from './assignments/types';
 import { authSlice } from './auth';
 import { commonSlice } from './common';
 import { EStateName } from './enums';
+import { inboxSlice } from './inbox';
+import inboxSagas from './inbox/sagas';
+import type { IStateInbox } from './inbox/types';
 import {
   endTrip,
   pressStopDone,
@@ -37,7 +40,7 @@ import type { IStateTrip } from './trip/types';
 import type { IState } from './types';
 
 function* rootSaga() {
-  yield all(assignmentsSagas);
+  yield all([...assignmentsSagas, ...inboxSagas]);
 }
 
 const STOP_HISTORY_ACTIONS = new Set<string>([
@@ -83,6 +86,15 @@ const persistedAssignmentsReducer = persistReducer<IStateAssignments>(
   assignmentsSlice.reducer,
 );
 
+const persistedInboxReducer = persistReducer<IStateInbox>(
+  {
+    key: 'rn-driver-shuttle-inbox',
+    storage: AsyncStorage,
+    stateReconciler: hardSet,
+  },
+  inboxSlice.reducer,
+);
+
 const persistedTripReducer = persistReducer<IStateTrip>(
   {
     key: 'rn-driver-shuttle-trip',
@@ -98,6 +110,7 @@ export const store = configureStore({
     [EStateName.auth]: authSlice.reducer,
     [EStateName.assignments]: persistedAssignmentsReducer,
     [EStateName.trip]: persistedTripReducer,
+    [EStateName.inbox]: persistedInboxReducer,
   }),
   middleware: getDefaultMiddleware =>
     getDefaultMiddleware({
