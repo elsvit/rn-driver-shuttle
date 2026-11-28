@@ -26,12 +26,7 @@ module.exports = defineConfig([
 
           pathGroups: [
             {
-              pattern: 'react',
-              group: 'external',
-              position: 'before',
-            },
-            {
-              pattern: 'react-native',
+              pattern: '{react,react-native}',
               group: 'external',
               position: 'before',
             },
