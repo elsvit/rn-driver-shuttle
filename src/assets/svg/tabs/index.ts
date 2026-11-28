@@ -6,5 +6,5 @@ export {
   NotificationsIcon,
   SettingsIcon,
   TripIcon,
-  TripsIcon,
+  AssignmentsIcon,
 } from './icons';

@@ -12,7 +12,7 @@ type Props = {
   item: IAssignment;
 };
 
-export const TripsItem = ({ item }: Props) => (
+export const AssignmentsItem = ({ item }: Props) => (
   <View style={styles.card}>
     <View style={styles.cardHeader}>
       <Text weight="bold" style={styles.client} numberOfLines={1}>

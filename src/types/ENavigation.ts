@@ -1,5 +1,5 @@
 export enum EMainTabs {
-  Trips = 'trips',
+  Assignments = 'assignments',
   Trip = 'trip',
   Inbox = 'inbox',
   More = 'more',

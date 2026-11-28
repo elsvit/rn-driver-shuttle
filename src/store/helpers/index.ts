@@ -1,0 +1,1 @@
+export { takeLatestWithFetchable } from './fetchableHandler';

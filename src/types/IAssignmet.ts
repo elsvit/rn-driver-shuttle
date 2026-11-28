@@ -9,6 +9,7 @@ export interface IDriver {
   id: string;
   name: string;
   email: string;
+  avatarUrl: string;
 }
 
 export interface IAssignmentBus {
@@ -19,11 +20,13 @@ export interface IAssignmentBus {
 export interface IAssignmentEndpoint {
   time: string; // ISO 8601
   place: string;
+  stopId: string;
 }
 
 export interface IAssignmentItineraryStop {
   time: string; // HH:mm
   stop: string;
+  stopId: string;
 }
 
 export interface IAssignment {

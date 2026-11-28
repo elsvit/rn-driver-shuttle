@@ -7,7 +7,7 @@ type Props = {
   title: string;
 };
 
-export const TripsSectionHeader = ({ title }: Props) => (
+export const AssignmentsSectionHeader = ({ title }: Props) => (
   <View style={styles.header}>
     <Text variant="titleMedium" weight="bold" style={styles.title}>
       {title}

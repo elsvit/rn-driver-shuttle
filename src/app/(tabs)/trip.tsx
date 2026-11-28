@@ -1,16 +1,19 @@
 import { ScrollView, StyleSheet } from 'react-native';
 
+import { useSelector } from 'react-redux';
+
 import { Screen } from '~/components/blocks/Screen';
 import { TripDetails } from '~/components/trip';
 import { Text } from '~/components/ui/Text';
-import { driverAssignments } from '~/data/driverAssignments';
 import { useTabScreenListBottomPadding } from '~/hooks/useTabBarBottomInset';
+import { selectAssignments } from '~/store/assignments';
 import { Colors, spacing } from '~/styles';
 import { getCurrentAssignment } from '~/utils/assignments';
 
 export default function TripTab() {
   const listBottomPadding = useTabScreenListBottomPadding();
-  const trip = getCurrentAssignment(driverAssignments.assignments);
+  const assignments = useSelector(selectAssignments);
+  const trip = getCurrentAssignment(assignments);
 
   return (
     <Screen title="Trip">
