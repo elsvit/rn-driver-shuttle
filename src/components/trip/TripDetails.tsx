@@ -1,70 +1,151 @@
 import { StyleSheet, View } from 'react-native';
 
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+
+import { Button, ButtonColors } from '~/components/ui/Button';
 import { Text } from '~/components/ui/Text';
 import { Colors, spacing } from '~/styles';
-import type { IAssignment } from '~/types/IAssignmet';
-import {
-  assignmentClockTime,
-  assignmentStatusLabel,
-} from '~/utils/assignments';
+import type { ITrip } from '~/types/ITrip';
+import { assignmentClockTime } from '~/utils/assignments';
+
+import { TripStopItem } from './TripStopItem';
 
 type Props = {
-  trip: IAssignment;
+  trip: ITrip;
+  readOnly?: boolean;
+  locked?: boolean;
+  onLocked?: () => void;
+  onCancel?: () => void;
+  onStart?: () => void;
+  onEndTrip?: () => void;
 };
 
-export const TripDetails = ({ trip }: Props) => (
-  <View style={styles.root}>
-    <Text variant="titleLarge" weight="bold">
-      {trip.client}
+const InfoRow = ({
+  icon,
+  label,
+}: {
+  icon: 'clock-outline' | 'map-marker-outline' | 'account-group-outline';
+  label: string;
+}) => (
+  <View style={styles.infoRow}>
+    <MaterialCommunityIcons name={icon} size={16} color={Colors.grey600} />
+    <Text variant="bodySmall" style={styles.infoText}>
+      {label}
     </Text>
-    <Text variant="bodyMedium" style={styles.status}>
-      {assignmentStatusLabel(trip.status)}
-    </Text>
-
-    <View style={styles.card}>
-      <Text weight="bold">Bus</Text>
-      <Text style={styles.line}>
-        {trip.bus.plate} · {trip.bus.seats} seats · {trip.passengers} passengers
-      </Text>
-    </View>
-
-    <View style={styles.card}>
-      <Text weight="bold">Route</Text>
-      <Text style={styles.line}>
-        {assignmentClockTime(trip.start.time)} · {trip.start.place}
-      </Text>
-      <Text style={styles.line}>
-        {assignmentClockTime(trip.end.time)} · {trip.end.place}
-      </Text>
-    </View>
-
-    <View style={styles.card}>
-      <Text weight="bold">Itinerary</Text>
-      {trip.itinerary.map(stop => (
-        <Text key={`${stop.time}-${stop.stop}`} style={styles.line}>
-          {stop.time} · {stop.stop}
-        </Text>
-      ))}
-    </View>
   </View>
 );
+
+export const TripDetails = ({
+  trip,
+  readOnly = false,
+  locked = false,
+  onLocked,
+  onCancel,
+  onStart,
+  onEndTrip,
+}: Props) => {
+  const stops = trip.stops ?? [];
+
+  return (
+    <View style={styles.root}>
+      <View style={styles.summary}>
+        <Text variant="titleMedium" weight="bold">
+          {trip.client}
+        </Text>
+        <Text variant="bodySmall" style={styles.bus}>
+          {trip.busPlate} · {trip.busSeats} seats
+        </Text>
+        <InfoRow
+          icon="clock-outline"
+          label={`${assignmentClockTime(trip.startTime)}  ${trip.startPlace}`}
+        />
+        <InfoRow
+          icon="clock-outline"
+          label={`${assignmentClockTime(trip.endTime)}  ${trip.endPlace}`}
+        />
+        <InfoRow icon="map-marker-outline" label={`${stops.length} stops`} />
+        <InfoRow
+          icon="account-group-outline"
+          label={`${trip.passengers} passengers`}
+        />
+        {readOnly ? null : (
+          <>
+            <View style={styles.actionRow}>
+              <View style={styles.actionButton}>
+                <Button
+                  isFullSize
+                  bgColor={ButtonColors.Gray}
+                  disabled={trip.donePressed}
+                  onPress={onCancel}
+                >
+                  Cancel
+                </Button>
+              </View>
+              <View style={styles.actionButton}>
+                <Button
+                  isFullSize
+                  bgColor={ButtonColors.Green}
+                  onPress={onStart}
+                >
+                  Start
+                </Button>
+              </View>
+            </View>
+            <Button isFullSize onPress={onEndTrip}>
+              End trip
+            </Button>
+          </>
+        )}
+      </View>
+      <View>
+        {stops.map((stop, index) => (
+          <TripStopItem
+            key={stop.id}
+            stop={stop}
+            index={index}
+            isLast={index === stops.length - 1}
+            readOnly={readOnly}
+            actionsEnabled={trip.started}
+            locked={locked}
+            onLocked={onLocked}
+          />
+        ))}
+      </View>
+    </View>
+  );
+};
 
 const styles = StyleSheet.create({
   root: {
     gap: spacing(3),
   },
-  status: {
-    color: Colors.blue600,
+  bus: {
+    color: Colors.grey700,
+    marginBottom: spacing(1),
   },
-  card: {
+  summary: {
     backgroundColor: Colors.white,
     borderRadius: 12,
     padding: spacing(3),
     borderWidth: 1,
     borderColor: Colors.grey200,
-    gap: spacing(1),
+    gap: spacing(2),
   },
-  line: {
-    color: Colors.grey700,
+  infoRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing(2),
+  },
+  infoText: {
+    flex: 1,
+    color: Colors.grey800,
+  },
+  actionRow: {
+    flexDirection: 'row',
+    gap: spacing(2),
+    marginTop: spacing(2),
+  },
+  actionButton: {
+    flex: 1,
   },
 });

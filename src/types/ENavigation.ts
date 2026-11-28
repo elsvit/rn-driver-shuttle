@@ -12,4 +12,5 @@ export enum EScreens {
   Settings = '/more/settings',
   Notifications = '/more/notifications',
   HelpCenter = '/more/help-center',
+  CompletedTrip = '/completed-trip',
 }

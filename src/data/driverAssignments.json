@@ -8,6 +8,449 @@
   },
   "assignments": [
     {
+      "id": "asg-1301",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "Depot Opening",
+      "bus": {
+        "plate": "DEP-104",
+        "seats": 32
+      },
+      "start": {
+        "time": "2026-11-28T06:15:00+01:00",
+        "place": "Riverside Depot",
+        "stopId": "rd-001"
+      },
+      "end": {
+        "time": "2026-11-28T07:25:00+01:00",
+        "place": "Central Bus Station",
+        "stopId": "cb-001"
+      },
+      "passengers": 18,
+      "itinerary": [
+        {
+          "time": "06:15",
+          "stop": "Riverside Depot",
+          "stopId": "rd-001"
+        },
+        {
+          "time": "06:38",
+          "stop": "Old Town Square",
+          "stopId": "asg-1301-ot-001"
+        },
+        {
+          "time": "07:02",
+          "stop": "Market Square",
+          "stopId": "asg-1301-ms-001"
+        },
+        {
+          "time": "07:25",
+          "stop": "Central Bus Station",
+          "stopId": "cb-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-11-28T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1302",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "School Saturday",
+      "bus": {
+        "plate": "SCH-101",
+        "seats": 40
+      },
+      "start": {
+        "time": "2026-11-28T10:40:00+01:00",
+        "place": "Eastside Academy",
+        "stopId": "ea-001"
+      },
+      "end": {
+        "time": "2026-11-28T11:55:00+01:00",
+        "place": "City Library",
+        "stopId": "cl-001"
+      },
+      "passengers": 26,
+      "itinerary": [
+        {
+          "time": "10:40",
+          "stop": "Eastside Academy",
+          "stopId": "ea-001"
+        },
+        {
+          "time": "10:59",
+          "stop": "Old Town Square",
+          "stopId": "asg-1302-ot-001"
+        },
+        {
+          "time": "11:18",
+          "stop": "Market Square",
+          "stopId": "asg-1302-ms-001"
+        },
+        {
+          "time": "11:36",
+          "stop": "North Campus",
+          "stopId": "asg-1302-nc-001"
+        },
+        {
+          "time": "11:55",
+          "stop": "City Library",
+          "stopId": "cl-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-11-28T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1303",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "Stadium Evening",
+      "bus": {
+        "plate": "STD-808",
+        "seats": 55
+      },
+      "start": {
+        "time": "2026-11-28T15:10:00+01:00",
+        "place": "Stadium Gate",
+        "stopId": "sg-001"
+      },
+      "end": {
+        "time": "2026-11-28T16:30:00+01:00",
+        "place": "Market Square",
+        "stopId": "ms-001"
+      },
+      "passengers": 44,
+      "itinerary": [
+        {
+          "time": "15:10",
+          "stop": "Stadium Gate",
+          "stopId": "sg-001"
+        },
+        {
+          "time": "15:37",
+          "stop": "Old Town Square",
+          "stopId": "asg-1303-ot-001"
+        },
+        {
+          "time": "16:03",
+          "stop": "City Library",
+          "stopId": "asg-1303-cl-001"
+        },
+        {
+          "time": "16:30",
+          "stop": "Market Square",
+          "stopId": "ms-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-11-28T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1201",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "Sunday Market",
+      "bus": {
+        "plate": "MKT-210",
+        "seats": 28
+      },
+      "start": {
+        "time": "2026-11-29T06:30:00+01:00",
+        "place": "Market Square",
+        "stopId": "ms-001"
+      },
+      "end": {
+        "time": "2026-11-29T07:40:00+01:00",
+        "place": "South Pier",
+        "stopId": "sp-001"
+      },
+      "passengers": 17,
+      "itinerary": [
+        {
+          "time": "06:30",
+          "stop": "Market Square",
+          "stopId": "ms-001"
+        },
+        {
+          "time": "06:48",
+          "stop": "Old Town Square",
+          "stopId": "asg-1201-ot-001"
+        },
+        {
+          "time": "07:05",
+          "stop": "City Library",
+          "stopId": "asg-1201-cl-001"
+        },
+        {
+          "time": "07:23",
+          "stop": "North Campus",
+          "stopId": "asg-1201-nc-001"
+        },
+        {
+          "time": "07:40",
+          "stop": "South Pier",
+          "stopId": "sp-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-11-28T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1202",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "Clinic Shuttle",
+      "bus": {
+        "plate": "RCL-118",
+        "seats": 24
+      },
+      "start": {
+        "time": "2026-11-29T11:00:00+01:00",
+        "place": "Clinic Loop",
+        "stopId": "cln-001"
+      },
+      "end": {
+        "time": "2026-11-29T12:15:00+01:00",
+        "place": "City Hospital",
+        "stopId": "hs-001"
+      },
+      "passengers": 14,
+      "itinerary": [
+        {
+          "time": "11:00",
+          "stop": "Clinic Loop",
+          "stopId": "cln-001"
+        },
+        {
+          "time": "11:25",
+          "stop": "Old Town Square",
+          "stopId": "asg-1202-ot-001"
+        },
+        {
+          "time": "11:50",
+          "stop": "Market Square",
+          "stopId": "asg-1202-ms-001"
+        },
+        {
+          "time": "12:15",
+          "stop": "City Hospital",
+          "stopId": "hs-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-11-28T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1203",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "Airport Return",
+      "bus": {
+        "plate": "AIR-909",
+        "seats": 36
+      },
+      "start": {
+        "time": "2026-11-29T16:20:00+01:00",
+        "place": "Airport Terminal 1",
+        "stopId": "ap-001"
+      },
+      "end": {
+        "time": "2026-11-29T17:35:00+01:00",
+        "place": "Central Bus Station",
+        "stopId": "cb-001"
+      },
+      "passengers": 21,
+      "itinerary": [
+        {
+          "time": "16:20",
+          "stop": "Airport Terminal 1",
+          "stopId": "ap-001"
+        },
+        {
+          "time": "16:39",
+          "stop": "Old Town Square",
+          "stopId": "asg-1203-ot-001"
+        },
+        {
+          "time": "16:58",
+          "stop": "Market Square",
+          "stopId": "asg-1203-ms-001"
+        },
+        {
+          "time": "17:16",
+          "stop": "City Library",
+          "stopId": "asg-1203-cl-001"
+        },
+        {
+          "time": "17:35",
+          "stop": "Central Bus Station",
+          "stopId": "cb-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-11-28T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1204",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "Plant Early Shift",
+      "bus": {
+        "plate": "PLT-014",
+        "seats": 49
+      },
+      "start": {
+        "time": "2026-11-30T05:45:00+01:00",
+        "place": "Central Bus Station, Bay 4",
+        "stopId": "cb-001"
+      },
+      "end": {
+        "time": "2026-11-30T06:55:00+01:00",
+        "place": "Northfield Plant, Gate 2",
+        "stopId": "np-001"
+      },
+      "passengers": 38,
+      "itinerary": [
+        {
+          "time": "05:45",
+          "stop": "Central Bus Station",
+          "stopId": "cb-001"
+        },
+        {
+          "time": "06:08",
+          "stop": "Old Town Square",
+          "stopId": "asg-1204-ot-001"
+        },
+        {
+          "time": "06:32",
+          "stop": "Market Square",
+          "stopId": "asg-1204-ms-001"
+        },
+        {
+          "time": "06:55",
+          "stop": "Northfield Plant",
+          "stopId": "np-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-11-28T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1205",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "University Morning",
+      "bus": {
+        "plate": "UNI-554",
+        "seats": 52
+      },
+      "start": {
+        "time": "2026-11-30T09:10:00+01:00",
+        "place": "North Campus",
+        "stopId": "nc-001"
+      },
+      "end": {
+        "time": "2026-11-30T10:25:00+01:00",
+        "place": "City Library",
+        "stopId": "cl-001"
+      },
+      "passengers": 40,
+      "itinerary": [
+        {
+          "time": "09:10",
+          "stop": "North Campus",
+          "stopId": "nc-001"
+        },
+        {
+          "time": "09:29",
+          "stop": "Old Town Square",
+          "stopId": "asg-1205-ot-001"
+        },
+        {
+          "time": "09:48",
+          "stop": "Market Square",
+          "stopId": "asg-1205-ms-001"
+        },
+        {
+          "time": "10:06",
+          "stop": "Clinic Loop",
+          "stopId": "asg-1205-cln-001"
+        },
+        {
+          "time": "10:25",
+          "stop": "City Library",
+          "stopId": "cl-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-11-28T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1206",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "Harbor Afternoon",
+      "bus": {
+        "plate": "HBR-201",
+        "seats": 45
+      },
+      "start": {
+        "time": "2026-11-30T14:30:00+01:00",
+        "place": "Harbor Gate",
+        "stopId": "hg-001"
+      },
+      "end": {
+        "time": "2026-11-30T15:50:00+01:00",
+        "place": "Harbor Terminal",
+        "stopId": "ht-001"
+      },
+      "passengers": 29,
+      "itinerary": [
+        {
+          "time": "14:30",
+          "stop": "Harbor Gate",
+          "stopId": "hg-001"
+        },
+        {
+          "time": "14:57",
+          "stop": "Old Town Square",
+          "stopId": "asg-1206-ot-001"
+        },
+        {
+          "time": "15:23",
+          "stop": "Market Square",
+          "stopId": "asg-1206-ms-001"
+        },
+        {
+          "time": "15:50",
+          "stop": "Harbor Terminal",
+          "stopId": "ht-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-11-28T18:00:00+01:00"
+    },
+    {
       "id": "asg-1042",
       "driverId": "drv-014",
       "type": "shuttle",
@@ -28,9 +471,375 @@
       },
       "passengers": 42,
       "itinerary": [
-        { "time": "05:20", "stop": "Central Bus Station", "stopId": "cb-001" },
-        { "time": "05:35", "stop": "Market Square", "stopId": "ms-001" },
-        { "time": "06:10", "stop": "Northfield Plant", "stopId": "np-001" }
+        {
+          "time": "05:20",
+          "stop": "Central Bus Station",
+          "stopId": "cb-001"
+        },
+        {
+          "time": "05:33",
+          "stop": "Old Town Square",
+          "stopId": "asg-1042-ot-001"
+        },
+        {
+          "time": "05:45",
+          "stop": "Market Square",
+          "stopId": "asg-1042-ms-001"
+        },
+        {
+          "time": "05:58",
+          "stop": "City Library",
+          "stopId": "asg-1042-cl-001"
+        },
+        {
+          "time": "06:10",
+          "stop": "Northfield Plant",
+          "stopId": "np-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1101",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "Eastside Schools",
+      "bus": {
+        "plate": "EST-210",
+        "seats": 40
+      },
+      "start": {
+        "time": "2026-12-02T07:05:00+01:00",
+        "place": "Central Bus Station, Bay 2",
+        "stopId": "cb-002"
+      },
+      "end": {
+        "time": "2026-12-02T08:20:00+01:00",
+        "place": "Eastside Academy",
+        "stopId": "ea-001"
+      },
+      "passengers": 31,
+      "itinerary": [
+        {
+          "time": "07:05",
+          "stop": "Central Bus Station",
+          "stopId": "cb-002"
+        },
+        {
+          "time": "07:30",
+          "stop": "Old Town Square",
+          "stopId": "asg-1101-ot-001"
+        },
+        {
+          "time": "07:55",
+          "stop": "Market Square",
+          "stopId": "asg-1101-ms-001"
+        },
+        {
+          "time": "08:20",
+          "stop": "Eastside Academy",
+          "stopId": "ea-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1102",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "Riverside Clinic",
+      "bus": {
+        "plate": "RCL-118",
+        "seats": 24
+      },
+      "start": {
+        "time": "2026-12-02T09:40:00+01:00",
+        "place": "Clinic Loop",
+        "stopId": "cln-001"
+      },
+      "end": {
+        "time": "2026-12-02T10:55:00+01:00",
+        "place": "Riverside Clinic",
+        "stopId": "rcl-001"
+      },
+      "passengers": 16,
+      "itinerary": [
+        {
+          "time": "09:40",
+          "stop": "Clinic Loop",
+          "stopId": "cln-001"
+        },
+        {
+          "time": "09:59",
+          "stop": "Old Town Square",
+          "stopId": "asg-1102-ot-001"
+        },
+        {
+          "time": "10:18",
+          "stop": "Market Square",
+          "stopId": "asg-1102-ms-001"
+        },
+        {
+          "time": "10:36",
+          "stop": "City Library",
+          "stopId": "asg-1102-cl-001"
+        },
+        {
+          "time": "10:55",
+          "stop": "Riverside Clinic",
+          "stopId": "rcl-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1103",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "City Hall",
+      "bus": {
+        "plate": "CTH-077",
+        "seats": 20
+      },
+      "start": {
+        "time": "2026-12-02T12:15:00+01:00",
+        "place": "Old Town Square",
+        "stopId": "ot-001"
+      },
+      "end": {
+        "time": "2026-12-02T13:10:00+01:00",
+        "place": "City Hall",
+        "stopId": "ch-001"
+      },
+      "passengers": 12,
+      "itinerary": [
+        {
+          "time": "12:15",
+          "stop": "Old Town Square",
+          "stopId": "ot-001"
+        },
+        {
+          "time": "12:33",
+          "stop": "Market Square",
+          "stopId": "asg-1103-ms-001"
+        },
+        {
+          "time": "12:52",
+          "stop": "City Library",
+          "stopId": "asg-1103-cl-001"
+        },
+        {
+          "time": "13:10",
+          "stop": "City Hall",
+          "stopId": "ch-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1104",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "Airport Crew",
+      "bus": {
+        "plate": "AIR-909",
+        "seats": 36
+      },
+      "start": {
+        "time": "2026-12-02T16:45:00+01:00",
+        "place": "Airport Terminal 1",
+        "stopId": "ap-001"
+      },
+      "end": {
+        "time": "2026-12-02T18:00:00+01:00",
+        "place": "Crew Hotel",
+        "stopId": "cr-001"
+      },
+      "passengers": 22,
+      "itinerary": [
+        {
+          "time": "16:45",
+          "stop": "Airport Terminal 1",
+          "stopId": "ap-001"
+        },
+        {
+          "time": "17:04",
+          "stop": "Old Town Square",
+          "stopId": "asg-1104-ot-001"
+        },
+        {
+          "time": "17:23",
+          "stop": "Market Square",
+          "stopId": "asg-1104-ms-001"
+        },
+        {
+          "time": "17:41",
+          "stop": "City Library",
+          "stopId": "asg-1104-cl-001"
+        },
+        {
+          "time": "18:00",
+          "stop": "Crew Hotel",
+          "stopId": "cr-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1105",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "Harbor Morning",
+      "bus": {
+        "plate": "HBR-201",
+        "seats": 45
+      },
+      "start": {
+        "time": "2026-12-03T06:10:00+01:00",
+        "place": "Harbor Gate",
+        "stopId": "hg-001"
+      },
+      "end": {
+        "time": "2026-12-03T07:25:00+01:00",
+        "place": "Warehouse 4",
+        "stopId": "wh-004"
+      },
+      "passengers": 38,
+      "itinerary": [
+        {
+          "time": "06:10",
+          "stop": "Harbor Gate",
+          "stopId": "hg-001"
+        },
+        {
+          "time": "06:35",
+          "stop": "Old Town Square",
+          "stopId": "asg-1105-ot-001"
+        },
+        {
+          "time": "07:00",
+          "stop": "Market Square",
+          "stopId": "asg-1105-ms-001"
+        },
+        {
+          "time": "07:25",
+          "stop": "Warehouse 4",
+          "stopId": "wh-004"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1106",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "Market Run",
+      "bus": {
+        "plate": "MKT-332",
+        "seats": 28
+      },
+      "start": {
+        "time": "2026-12-03T08:50:00+01:00",
+        "place": "Market Square",
+        "stopId": "ms-001"
+      },
+      "end": {
+        "time": "2026-12-03T10:05:00+01:00",
+        "place": "South Pier",
+        "stopId": "sp-001"
+      },
+      "passengers": 19,
+      "itinerary": [
+        {
+          "time": "08:50",
+          "stop": "Market Square",
+          "stopId": "ms-001"
+        },
+        {
+          "time": "09:09",
+          "stop": "Old Town Square",
+          "stopId": "asg-1106-ot-001"
+        },
+        {
+          "time": "09:28",
+          "stop": "City Library",
+          "stopId": "asg-1106-cl-001"
+        },
+        {
+          "time": "09:46",
+          "stop": "North Campus",
+          "stopId": "asg-1106-nc-001"
+        },
+        {
+          "time": "10:05",
+          "stop": "South Pier",
+          "stopId": "sp-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1107",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "University Loop",
+      "bus": {
+        "plate": "UNI-554",
+        "seats": 52
+      },
+      "start": {
+        "time": "2026-12-03T11:20:00+01:00",
+        "place": "North Campus",
+        "stopId": "nc-001"
+      },
+      "end": {
+        "time": "2026-12-03T12:35:00+01:00",
+        "place": "Central Bus Station",
+        "stopId": "cb-001"
+      },
+      "passengers": 44,
+      "itinerary": [
+        {
+          "time": "11:20",
+          "stop": "North Campus",
+          "stopId": "nc-001"
+        },
+        {
+          "time": "11:45",
+          "stop": "Old Town Square",
+          "stopId": "asg-1107-ot-001"
+        },
+        {
+          "time": "12:10",
+          "stop": "Market Square",
+          "stopId": "asg-1107-ms-001"
+        },
+        {
+          "time": "12:35",
+          "stop": "Central Bus Station",
+          "stopId": "cb-001"
+        }
       ],
       "status": "not_started",
       "statusHistory": [],
@@ -58,9 +867,672 @@
       },
       "passengers": 18,
       "itinerary": [
-        { "time": "14:00", "stop": "Riverside Depot", "stopId": "rd-001" },
-        { "time": "14:25", "stop": "City Library", "stopId": "cl-001" },
-        { "time": "15:05", "stop": "Harbor Terminal", "stopId": "ht-001" }
+        {
+          "time": "14:00",
+          "stop": "Riverside Depot",
+          "stopId": "rd-001"
+        },
+        {
+          "time": "14:16",
+          "stop": "Old Town Square",
+          "stopId": "asg-1048-ot-001"
+        },
+        {
+          "time": "14:33",
+          "stop": "Market Square",
+          "stopId": "asg-1048-ms-001"
+        },
+        {
+          "time": "14:49",
+          "stop": "City Library",
+          "stopId": "asg-1048-cl-001"
+        },
+        {
+          "time": "15:05",
+          "stop": "Harbor Terminal",
+          "stopId": "ht-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1108",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "Evening Depot",
+      "bus": {
+        "plate": "EVN-660",
+        "seats": 30
+      },
+      "start": {
+        "time": "2026-12-03T17:15:00+01:00",
+        "place": "Harbor Terminal",
+        "stopId": "ht-001"
+      },
+      "end": {
+        "time": "2026-12-03T18:30:00+01:00",
+        "place": "Riverside Depot",
+        "stopId": "rd-001"
+      },
+      "passengers": 14,
+      "itinerary": [
+        {
+          "time": "17:15",
+          "stop": "Harbor Terminal",
+          "stopId": "ht-001"
+        },
+        {
+          "time": "17:40",
+          "stop": "Old Town Square",
+          "stopId": "asg-1108-ot-001"
+        },
+        {
+          "time": "18:05",
+          "stop": "Market Square",
+          "stopId": "asg-1108-ms-001"
+        },
+        {
+          "time": "18:30",
+          "stop": "Riverside Depot",
+          "stopId": "rd-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1109",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "Plant Shift",
+      "bus": {
+        "plate": "PLT-014",
+        "seats": 49
+      },
+      "start": {
+        "time": "2026-12-04T05:50:00+01:00",
+        "place": "Central Bus Station, Bay 4",
+        "stopId": "cb-001"
+      },
+      "end": {
+        "time": "2026-12-04T06:40:00+01:00",
+        "place": "Northfield Plant, Gate 2",
+        "stopId": "np-001"
+      },
+      "passengers": 40,
+      "itinerary": [
+        {
+          "time": "05:50",
+          "stop": "Central Bus Station",
+          "stopId": "cb-001"
+        },
+        {
+          "time": "06:03",
+          "stop": "Old Town Square",
+          "stopId": "asg-1109-ot-001"
+        },
+        {
+          "time": "06:15",
+          "stop": "Market Square",
+          "stopId": "asg-1109-ms-001"
+        },
+        {
+          "time": "06:28",
+          "stop": "City Library",
+          "stopId": "asg-1109-cl-001"
+        },
+        {
+          "time": "06:40",
+          "stop": "Northfield Plant",
+          "stopId": "np-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1110",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "Library Circuit",
+      "bus": {
+        "plate": "LIB-221",
+        "seats": 22
+      },
+      "start": {
+        "time": "2026-12-04T10:00:00+01:00",
+        "place": "City Library",
+        "stopId": "cl-001"
+      },
+      "end": {
+        "time": "2026-12-04T11:15:00+01:00",
+        "place": "Old Town Square",
+        "stopId": "ot-001"
+      },
+      "passengers": 11,
+      "itinerary": [
+        {
+          "time": "10:00",
+          "stop": "City Library",
+          "stopId": "cl-001"
+        },
+        {
+          "time": "10:25",
+          "stop": "Market Square",
+          "stopId": "asg-1110-ms-001"
+        },
+        {
+          "time": "10:50",
+          "stop": "North Campus",
+          "stopId": "asg-1110-nc-001"
+        },
+        {
+          "time": "11:15",
+          "stop": "Old Town Square",
+          "stopId": "ot-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1111",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "Stadium Shuttle",
+      "bus": {
+        "plate": "STD-808",
+        "seats": 55
+      },
+      "start": {
+        "time": "2026-12-04T15:30:00+01:00",
+        "place": "Stadium Gate",
+        "stopId": "sg-001"
+      },
+      "end": {
+        "time": "2026-12-04T16:45:00+01:00",
+        "place": "Central Bus Station",
+        "stopId": "cb-001"
+      },
+      "passengers": 50,
+      "itinerary": [
+        {
+          "time": "15:30",
+          "stop": "Stadium Gate",
+          "stopId": "sg-001"
+        },
+        {
+          "time": "15:49",
+          "stop": "Old Town Square",
+          "stopId": "asg-1111-ot-001"
+        },
+        {
+          "time": "16:08",
+          "stop": "Market Square",
+          "stopId": "asg-1111-ms-001"
+        },
+        {
+          "time": "16:26",
+          "stop": "City Library",
+          "stopId": "asg-1111-cl-001"
+        },
+        {
+          "time": "16:45",
+          "stop": "Central Bus Station",
+          "stopId": "cb-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1112",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "School Route",
+      "bus": {
+        "plate": "SCH-101",
+        "seats": 40
+      },
+      "start": {
+        "time": "2026-12-05T06:30:00+01:00",
+        "place": "Eastside Academy",
+        "stopId": "ea-001"
+      },
+      "end": {
+        "time": "2026-12-05T07:45:00+01:00",
+        "place": "North Campus",
+        "stopId": "nc-001"
+      },
+      "passengers": 36,
+      "itinerary": [
+        {
+          "time": "06:30",
+          "stop": "Eastside Academy",
+          "stopId": "ea-001"
+        },
+        {
+          "time": "06:55",
+          "stop": "Old Town Square",
+          "stopId": "asg-1112-ot-001"
+        },
+        {
+          "time": "07:20",
+          "stop": "Market Square",
+          "stopId": "asg-1112-ms-001"
+        },
+        {
+          "time": "07:45",
+          "stop": "North Campus",
+          "stopId": "nc-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1113",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "Mall Shuttle",
+      "bus": {
+        "plate": "MAL-417",
+        "seats": 32
+      },
+      "start": {
+        "time": "2026-12-05T13:00:00+01:00",
+        "place": "West Mall",
+        "stopId": "wm-001"
+      },
+      "end": {
+        "time": "2026-12-05T14:20:00+01:00",
+        "place": "Market Square",
+        "stopId": "ms-001"
+      },
+      "passengers": 27,
+      "itinerary": [
+        {
+          "time": "13:00",
+          "stop": "West Mall",
+          "stopId": "wm-001"
+        },
+        {
+          "time": "13:20",
+          "stop": "Old Town Square",
+          "stopId": "asg-1113-ot-001"
+        },
+        {
+          "time": "13:40",
+          "stop": "City Library",
+          "stopId": "asg-1113-cl-001"
+        },
+        {
+          "time": "14:00",
+          "stop": "North Campus",
+          "stopId": "asg-1113-nc-001"
+        },
+        {
+          "time": "14:20",
+          "stop": "Market Square",
+          "stopId": "ms-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1114",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "Night Return",
+      "bus": {
+        "plate": "NGT-903",
+        "seats": 24
+      },
+      "start": {
+        "time": "2026-12-05T18:10:00+01:00",
+        "place": "City Hall",
+        "stopId": "ch-001"
+      },
+      "end": {
+        "time": "2026-12-05T19:00:00+01:00",
+        "place": "Riverside Depot",
+        "stopId": "rd-001"
+      },
+      "passengers": 9,
+      "itinerary": [
+        {
+          "time": "18:10",
+          "stop": "City Hall",
+          "stopId": "ch-001"
+        },
+        {
+          "time": "18:27",
+          "stop": "Old Town Square",
+          "stopId": "asg-1114-ot-001"
+        },
+        {
+          "time": "18:43",
+          "stop": "Market Square",
+          "stopId": "asg-1114-ms-001"
+        },
+        {
+          "time": "19:00",
+          "stop": "Riverside Depot",
+          "stopId": "rd-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1115",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "Tech Park",
+      "bus": {
+        "plate": "TCH-512",
+        "seats": 36
+      },
+      "start": {
+        "time": "2026-12-06T08:00:00+01:00",
+        "place": "Riverside Depot",
+        "stopId": "rd-001"
+      },
+      "end": {
+        "time": "2026-12-06T09:10:00+01:00",
+        "place": "Tech Park",
+        "stopId": "tp-001"
+      },
+      "passengers": 21,
+      "itinerary": [
+        {
+          "time": "08:00",
+          "stop": "Riverside Depot",
+          "stopId": "rd-001"
+        },
+        {
+          "time": "08:18",
+          "stop": "Old Town Square",
+          "stopId": "asg-1115-ot-001"
+        },
+        {
+          "time": "08:35",
+          "stop": "Market Square",
+          "stopId": "asg-1115-ms-001"
+        },
+        {
+          "time": "08:53",
+          "stop": "City Library",
+          "stopId": "asg-1115-cl-001"
+        },
+        {
+          "time": "09:10",
+          "stop": "Tech Park",
+          "stopId": "tp-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1116",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "Tech Park Return",
+      "bus": {
+        "plate": "TCH-512",
+        "seats": 36
+      },
+      "start": {
+        "time": "2026-12-06T14:40:00+01:00",
+        "place": "Tech Park",
+        "stopId": "tp-001"
+      },
+      "end": {
+        "time": "2026-12-06T15:55:00+01:00",
+        "place": "Central Bus Station",
+        "stopId": "cb-001"
+      },
+      "passengers": 18,
+      "itinerary": [
+        {
+          "time": "14:40",
+          "stop": "Tech Park",
+          "stopId": "tp-001"
+        },
+        {
+          "time": "15:05",
+          "stop": "Old Town Square",
+          "stopId": "asg-1116-ot-001"
+        },
+        {
+          "time": "15:30",
+          "stop": "Market Square",
+          "stopId": "asg-1116-ms-001"
+        },
+        {
+          "time": "15:55",
+          "stop": "Central Bus Station",
+          "stopId": "cb-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1117",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "Hospital Shuttle",
+      "bus": {
+        "plate": "HSP-300",
+        "seats": 20
+      },
+      "start": {
+        "time": "2026-12-08T07:20:00+01:00",
+        "place": "City Hospital",
+        "stopId": "hs-001"
+      },
+      "end": {
+        "time": "2026-12-08T08:35:00+01:00",
+        "place": "Clinic Loop",
+        "stopId": "cln-001"
+      },
+      "passengers": 8,
+      "itinerary": [
+        {
+          "time": "07:20",
+          "stop": "City Hospital",
+          "stopId": "hs-001"
+        },
+        {
+          "time": "07:39",
+          "stop": "Old Town Square",
+          "stopId": "asg-1117-ot-001"
+        },
+        {
+          "time": "07:58",
+          "stop": "Market Square",
+          "stopId": "asg-1117-ms-001"
+        },
+        {
+          "time": "08:16",
+          "stop": "City Library",
+          "stopId": "asg-1117-cl-001"
+        },
+        {
+          "time": "08:35",
+          "stop": "Clinic Loop",
+          "stopId": "cln-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1118",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "Conference Shuttle",
+      "bus": {
+        "plate": "CNF-741",
+        "seats": 48
+      },
+      "start": {
+        "time": "2026-12-08T12:00:00+01:00",
+        "place": "Conference Center",
+        "stopId": "cc-001"
+      },
+      "end": {
+        "time": "2026-12-08T13:30:00+01:00",
+        "place": "Crew Hotel",
+        "stopId": "cr-001"
+      },
+      "passengers": 41,
+      "itinerary": [
+        {
+          "time": "12:00",
+          "stop": "Conference Center",
+          "stopId": "cc-001"
+        },
+        {
+          "time": "12:30",
+          "stop": "Old Town Square",
+          "stopId": "asg-1118-ot-001"
+        },
+        {
+          "time": "13:00",
+          "stop": "Market Square",
+          "stopId": "asg-1118-ms-001"
+        },
+        {
+          "time": "13:30",
+          "stop": "Crew Hotel",
+          "stopId": "cr-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1119",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "Port Authority",
+      "bus": {
+        "plate": "PRT-628",
+        "seats": 44
+      },
+      "start": {
+        "time": "2026-12-09T09:15:00+01:00",
+        "place": "Port Authority",
+        "stopId": "pa-001"
+      },
+      "end": {
+        "time": "2026-12-09T10:30:00+01:00",
+        "place": "Harbor Terminal",
+        "stopId": "ht-001"
+      },
+      "passengers": 33,
+      "itinerary": [
+        {
+          "time": "09:15",
+          "stop": "Port Authority",
+          "stopId": "pa-001"
+        },
+        {
+          "time": "09:34",
+          "stop": "Old Town Square",
+          "stopId": "asg-1119-ot-001"
+        },
+        {
+          "time": "09:53",
+          "stop": "Market Square",
+          "stopId": "asg-1119-ms-001"
+        },
+        {
+          "time": "10:11",
+          "stop": "City Library",
+          "stopId": "asg-1119-cl-001"
+        },
+        {
+          "time": "10:30",
+          "stop": "Harbor Terminal",
+          "stopId": "ht-001"
+        }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "changeNotice": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1120",
+      "driverId": "drv-014",
+      "type": "shuttle",
+      "client": "Port Return",
+      "bus": {
+        "plate": "PRT-628",
+        "seats": 44
+      },
+      "start": {
+        "time": "2026-12-09T16:00:00+01:00",
+        "place": "Harbor Terminal",
+        "stopId": "ht-001"
+      },
+      "end": {
+        "time": "2026-12-09T17:10:00+01:00",
+        "place": "Central Bus Station",
+        "stopId": "cb-001"
+      },
+      "passengers": 20,
+      "itinerary": [
+        {
+          "time": "16:00",
+          "stop": "Harbor Terminal",
+          "stopId": "ht-001"
+        },
+        {
+          "time": "16:23",
+          "stop": "Old Town Square",
+          "stopId": "asg-1120-ot-001"
+        },
+        {
+          "time": "16:47",
+          "stop": "Market Square",
+          "stopId": "asg-1120-ms-001"
+        },
+        {
+          "time": "17:10",
+          "stop": "Central Bus Station",
+          "stopId": "cb-001"
+        }
       ],
       "status": "not_started",
       "statusHistory": [],

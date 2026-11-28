@@ -1,17 +1,34 @@
+import type { PayloadAction } from '@reduxjs/toolkit';
 import { call, put } from 'redux-saga/effects';
 
-import { downloadDriverAssignments } from '~/services/assignments';
+import { DOWNLOAD_ASSIGNMENTS } from '~/constants/settings';
+import {
+  type AssignmentsPage,
+  downloadDriverAssignments,
+} from '~/services/assignments';
 import { setDriver } from '~/store/auth';
 import { takeLatestWithFetchable } from '~/store/helpers';
-import type { IDriverAssignments } from '~/types/IAssignmet';
 
-import { fetchAssignments, setAssignments } from './slice';
+import { fetchAssignments, setAssignmentsPage } from './slice';
 
-function* fetchAssignmentsSaga() {
-  const data: IDriverAssignments = yield call(downloadDriverAssignments);
+function* fetchAssignmentsSaga(action: PayloadAction<{ offset: number }>) {
+  const offset = action.payload.offset;
+  const data: AssignmentsPage = yield call(downloadDriverAssignments, {
+    offset,
+    limit: DOWNLOAD_ASSIGNMENTS,
+  });
 
-  yield put(setDriver(data.driver));
-  yield put(setAssignments(data.assignments));
+  if (offset === 0) {
+    yield put(setDriver(data.driver));
+  }
+
+  yield put(
+    setAssignmentsPage({
+      items: data.assignments,
+      offset,
+      hasMore: data.hasMore,
+    }),
+  );
 }
 
 export default [

@@ -1,1 +1,4 @@
-export { downloadDriverAssignments } from './downloadDriverAssignments';
+export {
+  type AssignmentsPage,
+  downloadDriverAssignments,
+} from './downloadDriverAssignments';

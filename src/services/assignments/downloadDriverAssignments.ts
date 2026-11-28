@@ -1,7 +1,26 @@
+import { DOWNLOAD_ASSIGNMENTS } from '~/constants/settings';
 import driverAssignments from '~/data/driverAssignments.json';
-import { EAssignmentStatus, type IDriverAssignments } from '~/types/IAssignmet';
+import {
+  EAssignmentStatus,
+  EAssignmentStopStatus,
+  type IAssignment,
+  type IAssignmentStopHistory,
+  type IDriver,
+} from '~/types/IAssignmet';
+
+export type AssignmentsPage = {
+  driver: IDriver;
+  assignments: IAssignment[];
+  hasMore: boolean;
+};
+
+type DownloadAssignmentsOptions = {
+  offset: number;
+  limit?: number;
+};
 
 const ASSIGNMENT_STATUSES = new Set<string>(Object.values(EAssignmentStatus));
+const STOP_STATUSES = new Set<string>(Object.values(EAssignmentStopStatus));
 
 const toAssignmentStatus = (status: string): EAssignmentStatus => {
   if (!ASSIGNMENT_STATUSES.has(status)) {
@@ -11,21 +30,54 @@ const toAssignmentStatus = (status: string): EAssignmentStatus => {
   return status as EAssignmentStatus;
 };
 
-export const downloadDriverAssignments =
-  async (): Promise<IDriverAssignments> => {
-    if (
-      !driverAssignments.driver?.id ||
-      !Array.isArray(driverAssignments.assignments)
-    ) {
-      throw new Error('Driver assignments file is invalid');
+const toStopHistory = (entries: unknown): IAssignmentStopHistory[] => {
+  if (!Array.isArray(entries)) {
+    return [];
+  }
+
+  return entries.flatMap(entry => {
+    if (!entry || typeof entry !== 'object') {
+      return [];
     }
 
-    return {
-      driver: driverAssignments.driver,
-      assignments: driverAssignments.assignments.map(assignment => ({
-        ...assignment,
-        status: toAssignmentStatus(assignment.status),
-        statusHistory: assignment.statusHistory.map(toAssignmentStatus),
-      })),
-    };
+    const stopId = 'stopId' in entry ? entry.stopId : undefined;
+    const status = 'status' in entry ? entry.status : undefined;
+
+    if (typeof stopId !== 'string' || typeof status !== 'string') {
+      return [];
+    }
+
+    if (!STOP_STATUSES.has(status)) {
+      return [];
+    }
+
+    return [{ stopId, status: status as EAssignmentStopStatus }];
+  });
+};
+
+export const downloadDriverAssignments = async ({
+  offset,
+  limit = DOWNLOAD_ASSIGNMENTS,
+}: DownloadAssignmentsOptions): Promise<AssignmentsPage> => {
+  if (
+    !driverAssignments.driver?.id ||
+    !Array.isArray(driverAssignments.assignments)
+  ) {
+    throw new Error('Driver assignments file is invalid');
+  }
+
+  const assignments = driverAssignments.assignments
+    .map(assignment => ({
+      ...assignment,
+      status: toAssignmentStatus(assignment.status),
+      statusHistory: toStopHistory(assignment.statusHistory),
+    }))
+    .sort((left, right) => left.start.time.localeCompare(right.start.time));
+  const page = assignments.slice(offset, offset + limit);
+
+  return {
+    driver: driverAssignments.driver,
+    assignments: page,
+    hasMore: offset + page.length < assignments.length,
   };
+};

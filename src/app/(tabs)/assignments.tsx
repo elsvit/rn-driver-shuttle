@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 import { SectionList, StyleSheet, View } from 'react-native';
 
 import { useFocusEffect } from 'expo-router';
@@ -12,7 +12,11 @@ import { Screen } from '~/components/blocks/Screen';
 import { Loading } from '~/components/ui/Loading';
 import { Text } from '~/components/ui/Text';
 import { useTabScreenListBottomPadding } from '~/hooks/useTabBarBottomInset';
-import { fetchAssignments, selectAssignments } from '~/store/assignments';
+import {
+  fetchAssignments,
+  selectAssignments,
+  selectAssignmentsHasMore,
+} from '~/store/assignments';
 import { selectActionError, selectActionLoading } from '~/store/common';
 import { Colors, spacing } from '~/styles';
 import type { IAssignment } from '~/types/IAssignmet';
@@ -25,18 +29,34 @@ export default function AssignmentsTab() {
   const dispatch = useDispatch();
   const listBottomPadding = useTabScreenListBottomPadding();
   const assignments = useSelector(selectAssignments);
+  const hasMore = useSelector(selectAssignmentsHasMore);
   const isLoading = useSelector(selectActionLoading(fetchAssignments.type));
   const error = useSelector(selectActionError(fetchAssignments.type));
   const sections = useMemo(
     () => groupAssignmentsByDate(assignments),
     [assignments],
   );
+  const canLoadMore = useRef(false);
 
   useFocusEffect(
     useCallback(() => {
-      dispatch(fetchAssignments());
+      dispatch(fetchAssignments({ offset: 0 }));
     }, [dispatch]),
   );
+
+  const loadNextAssignments = useCallback(() => {
+    if (
+      !canLoadMore.current ||
+      isLoading ||
+      !hasMore ||
+      assignments.length === 0
+    ) {
+      return;
+    }
+
+    canLoadMore.current = false;
+    dispatch(fetchAssignments({ offset: assignments.length }));
+  }, [assignments.length, dispatch, hasMore, isLoading]);
 
   return (
     <Screen title="Assignments" showAccount>
@@ -55,11 +75,30 @@ export default function AssignmentsTab() {
             { paddingBottom: listBottomPadding },
           ]}
           renderSectionHeader={({ section }) => (
-            <AssignmentsSectionHeader title={section.title} />
+            <AssignmentsSectionHeader
+              title={section.title}
+              isToday={section.isToday}
+              isTomorrow={section.isTomorrow}
+            />
           )}
           ItemSeparatorComponent={() => <View style={styles.separator} />}
           SectionSeparatorComponent={() => <View style={styles.sectionGap} />}
           renderItem={({ item }) => <AssignmentsItem item={item} />}
+          onScroll={() => {
+            canLoadMore.current = true;
+          }}
+          scrollEventThrottle={16}
+          onEndReached={loadNextAssignments}
+          onEndReachedThreshold={0.3}
+          ListFooterComponent={
+            isLoading && assignments.length > 0 ? (
+              <View style={styles.footer}>
+                <Loading />
+              </View>
+            ) : error && assignments.length > 0 ? (
+              <Text style={styles.message}>{error.message}</Text>
+            ) : undefined
+          }
         />
       )}
     </Screen>
@@ -76,6 +115,9 @@ const styles = StyleSheet.create({
   },
   separator: {
     height: spacing(2),
+  },
+  footer: {
+    height: 64,
   },
   message: {
     paddingHorizontal: spacing(4),

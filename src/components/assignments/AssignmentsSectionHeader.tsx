@@ -5,12 +5,34 @@ import { Colors, spacing } from '~/styles';
 
 type Props = {
   title: string;
+  isToday?: boolean;
+  isTomorrow?: boolean;
 };
 
-export const AssignmentsSectionHeader = ({ title }: Props) => (
+const sectionLabel = (title: string, isToday: boolean, isTomorrow: boolean) => {
+  if (isToday) {
+    return `${title} (Today)`;
+  }
+
+  if (isTomorrow) {
+    return `${title} (Tomorrow)`;
+  }
+
+  return title;
+};
+
+export const AssignmentsSectionHeader = ({
+  title,
+  isToday = false,
+  isTomorrow = false,
+}: Props) => (
   <View style={styles.header}>
-    <Text variant="titleMedium" weight="bold" style={styles.title}>
-      {title}
+    <Text
+      variant="titleMedium"
+      weight="bold"
+      style={isToday ? styles.today : styles.title}
+    >
+      {sectionLabel(title, isToday, isTomorrow)}
     </Text>
   </View>
 );
@@ -22,5 +44,8 @@ const styles = StyleSheet.create({
   },
   title: {
     color: Colors.blue600,
+  },
+  today: {
+    color: Colors.green600,
   },
 });
