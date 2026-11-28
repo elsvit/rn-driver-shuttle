@@ -4,7 +4,7 @@
     "slug": "rn-driver-shuttle",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/icon1024.png",
     "scheme": "rn-driver-shuttle",
     "userInterfaceStyle": "light",
     "ios": {
@@ -12,8 +12,8 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundColor": "#60A5FA",
+        "foregroundImage": "./assets/icon1024.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
@@ -24,7 +24,19 @@
     },
     "plugins": [
       "expo-router",
-      "expo-status-bar"
+      "expo-status-bar",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/icon1024.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#60A5FA",
+          "dark": {
+            "backgroundColor": "#60A5FA"
+          }
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
