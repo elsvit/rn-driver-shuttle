@@ -1,0 +1,12 @@
+{
+  "users": [
+    {
+      "email": "driver@example.com",
+      "password": "Password1!"
+    },
+    {
+      "phone": "+34600111222",
+      "password": "Password1!"
+    }
+  ]
+}

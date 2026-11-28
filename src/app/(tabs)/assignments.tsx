@@ -39,7 +39,7 @@ export default function AssignmentsTab() {
   );
 
   return (
-    <Screen title="Assignments">
+    <Screen title="Assignments" showAccount>
       {isLoading && assignments.length === 0 ? (
         <Loading />
       ) : error && assignments.length === 0 ? (
