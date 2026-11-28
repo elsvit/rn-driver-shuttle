@@ -3,4 +3,5 @@ export enum EStateName {
   auth = 'auth',
   assignments = 'assignments',
   trip = 'trip',
+  inbox = 'inbox',
 }
