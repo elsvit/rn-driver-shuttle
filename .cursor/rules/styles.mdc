@@ -1,0 +1,24 @@
+---
+description: Use the spacing scale for gap, margin, and padding
+alwaysApply: true
+---
+
+# Spacing
+
+Use `spacing` from `~/styles` for every `gap`, `margin`, and `padding` value, including directional variants (`marginTop`, `paddingHorizontal`, and so on).
+
+`spacing()` is a 4-point scale: `spacing(1)` is 4, `spacing(2)` is 8, `spacing(4)` is 16. The default argument is `1`.
+
+```tsx
+import { spacing } from '~/styles';
+
+const styles = StyleSheet.create({
+  row: {
+    gap: spacing(1),
+    marginTop: spacing(2),
+    paddingHorizontal: spacing(4),
+  },
+});
+```
+
+Do not write raw numbers for gap, margin, or padding (`gap: 8`, `padding: 16`). Icon size, border width, and border radius are not spacing.

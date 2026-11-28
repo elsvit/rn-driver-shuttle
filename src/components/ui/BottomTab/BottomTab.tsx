@@ -27,6 +27,8 @@ export type BottomTabProps = {
   badge?: number | string;
   badgeBackgroundColor?: string;
   badgeTextColor?: string;
+  activeColor?: string;
+  inactiveColor?: string;
 };
 
 const TABLET_MIN_WIDTH = 600;
@@ -39,20 +41,18 @@ const getTabMetrics = (screenWidth: number) => {
 
   if (width >= TABLET_MIN_WIDTH) {
     return {
-      iconSize: 76,
-      hitWidth: 116,
-      hitHeight: 84,
-      labelBottom: -14,
-      labelFontSize: 15,
+      iconSize: 32,
+      hitWidth: 96,
+      hitHeight: 64,
+      labelFontSize: 13,
     };
   }
 
   return {
-    iconSize: width * 0.17,
-    hitWidth: width * 0.28,
-    hitHeight: 72,
-    labelBottom: -14,
-    labelFontSize: 16,
+    iconSize: 26,
+    hitWidth: width * 0.22,
+    hitHeight: 56,
+    labelFontSize: 12,
   };
 };
 
@@ -65,6 +65,8 @@ export const BottomTab = ({
   badge,
   badgeBackgroundColor = Colors.red500,
   badgeTextColor = Colors.white,
+  activeColor = Colors.blue400,
+  inactiveColor = Colors.grey400,
 }: BottomTabProps) => {
   const { width: screenWidth } = useWindowDimensions();
   const layoutWidth =
@@ -75,7 +77,7 @@ export const BottomTab = ({
       ? COMPACT_TABLET_LABEL_FONT_SIZE
       : COMPACT_PHONE_LABEL_FONT_SIZE
     : metrics.labelFontSize;
-  const iconColor = focused ? Colors.blue600 : Colors.grey400;
+  const iconColor = focused ? activeColor : inactiveColor;
   const TabIcon = focused ? ActiveIcon : Icon;
 
   return (
@@ -90,22 +92,37 @@ export const BottomTab = ({
         ]}
       >
         <View style={[styles.iconWrapper, { width: metrics.hitWidth }]}>
-          <TabIcon
-            width={metrics.iconSize}
-            height={metrics.iconSize}
-            color={iconColor}
-          />
+          <View
+            style={[
+              styles.iconSlot,
+              {
+                width: metrics.iconSize,
+                height: metrics.iconSize,
+              },
+            ]}
+          >
+            <TabIcon
+              width={metrics.iconSize}
+              height={metrics.iconSize}
+              color={iconColor}
+            />
+
+            {badge ? (
+              <View
+                style={[
+                  styles.badge,
+                  { backgroundColor: badgeBackgroundColor },
+                ]}
+              >
+                <Text style={[styles.badgeText, { color: badgeTextColor }]}>
+                  {String(badge)}
+                </Text>
+              </View>
+            ) : null}
+          </View>
 
           {label ? (
-            <View
-              style={[
-                styles.labelOverlay,
-                {
-                  bottom: metrics.labelBottom,
-                  width: metrics.hitWidth,
-                },
-              ]}
-            >
+            <View style={[styles.labelOverlay, { width: metrics.hitWidth }]}>
               <Text
                 weight="bold"
                 style={[
@@ -119,16 +136,6 @@ export const BottomTab = ({
                 numberOfLines={1}
               >
                 {label}
-              </Text>
-            </View>
-          ) : null}
-
-          {badge ? (
-            <View
-              style={[styles.badge, { backgroundColor: badgeBackgroundColor }]}
-            >
-              <Text style={[styles.badgeText, { color: badgeTextColor }]}>
-                {String(badge)}
               </Text>
             </View>
           ) : null}
@@ -149,13 +156,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   iconWrapper: {
-    position: 'relative',
     alignItems: 'center',
     justifyContent: 'center',
+    gap: 4,
+  },
+  iconSlot: {
+    position: 'relative',
   },
   labelOverlay: {
-    position: 'absolute',
-    left: 0,
     alignItems: 'center',
   },
   labelText: {
@@ -163,12 +171,12 @@ const styles = StyleSheet.create({
   },
   badge: {
     position: 'absolute',
-    top: 0,
-    right: 10,
-    minWidth: 20,
-    height: 20,
+    top: -6,
+    right: -10,
+    minWidth: 18,
+    height: 18,
     paddingHorizontal: 4,
-    borderRadius: 10,
+    borderRadius: 9,
     alignItems: 'center',
     justifyContent: 'center',
   },
