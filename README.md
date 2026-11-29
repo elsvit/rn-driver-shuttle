@@ -33,7 +33,7 @@ npx expo lint
 
 **Local JSON instead of an API.** Assignments, login users, and messages are files under `src/data`. The download services page that data (10 items at a time) the same way a network call would. The app runs with no backend and the trip flow is easy to demo. Nothing is shared between phones, and the lists only change when the driver acts on this device.
 
-**Redux Toolkit, redux-saga, and redux-persist.** Assignments, the active trip, and the inbox are persisted with AsyncStorage. The login session is stored separately. A started trip is still there after the app restarts. Old persisted state can disagree with the JSON until the stored data is cleared.
+**Saved assignments, trip, and messages.** Assignments, the active trip, and inbox messages are persisted with AsyncStorage. The login session is stored separately. A started trip is still there after the app restarts. Each load checks the JSON for assignments or messages that are not already saved and adds those. Local trip progress and messages already marked read stay as they are. The same check will use the server once the JSON is replaced.
 
 **The assignment is the record of the trip.** Pressing Start, Arrived, and Departed updates both the trip screen and the assignment `statusHistory`, including `arrivedAt` and `departedAt`. Opening the trip again rebuilds the stops from that history. The trip slice is the screen you are driving; the assignment is what survives. Ending the trip marks it completed and opens the read-only completed screen.
 
@@ -52,4 +52,4 @@ npx expo lint
 3. **Driver profile.** A screen for the signed-in driver: name, photo, and contact details, separate from the More menu.
 4. **Map on the Trip screen.** Show the stops for the current trip on a map. Building that map needs a location for each stop.
 5. **Bus location.** Poll the bus's current location, for example every minute.
-6. **Load data from the server.** In the real app, assignments, messages, and the signed-in user come from the server. Login returns the user the app needs. That user does not have to be part of the assignments response. Today the driver is stored inside `src/data/driverAssignments.json`. Each location poll can also return new data, such as new messages or new passengers.
+6. **Load data from the server.** In the real app, assignments, messages, and the signed-in user come from the server. Login returns the user the app needs. That user does not have to be part of the assignments response. Today the driver is stored inside `src/data/driverAssignments.json`. The check for new assignments and messages stays the same: saved data is kept, and anything new from the server is added. Each location poll can also return new data, such as new messages or new passengers.

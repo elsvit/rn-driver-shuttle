@@ -7,7 +7,8 @@
     "title": "Dispatch",
     "body": "Route change: pick up the extra group at Central Bus Station before 18:30.",
     "time": "2026-12-03T18:20:00+01:00",
-    "unread": true
+    "unread": true,
+    "isUrgent": true
   },
   {
     "id": "msg-7_",
