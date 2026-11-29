@@ -36,6 +36,8 @@ import inboxSagas from './inbox/sagas';
 import type { IStateInbox } from './inbox/types';
 import {
   endTrip,
+  pressStopArrived,
+  pressStopDeparted,
   pressStopDone,
   pressStopSkip,
   startTrip,
@@ -50,6 +52,8 @@ function* rootSaga() {
 
 const STOP_HISTORY_ACTIONS = new Set<string>([
   startTrip.type,
+  pressStopArrived.type,
+  pressStopDeparted.type,
   pressStopDone.type,
   pressStopSkip.type,
   endTrip.type,
@@ -75,7 +79,24 @@ const syncAssignmentStopHistory: Middleware<unknown, IState> =
           }),
         );
 
-        if (String(action.type) === pressStopDone.type && trip.donePressed) {
+        if (
+          String(action.type) === pressStopArrived.type &&
+          trip.arrived &&
+          'payload' in action &&
+          action.payload === trip.stops[0]?.id
+        ) {
+          storeApi.dispatch(
+            updateAssignmentStatus({
+              id: trip.assignmentId,
+              status: EAssignmentStatus.ArrivedAtPickup,
+            }),
+          );
+        }
+
+        if (
+          String(action.type) === pressStopDeparted.type &&
+          trip.donePressed
+        ) {
           storeApi.dispatch(
             updateAssignmentStatus({
               id: trip.assignmentId,

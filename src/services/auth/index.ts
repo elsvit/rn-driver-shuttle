@@ -1,4 +1,5 @@
 export {
+  avatarForSession,
   credentialError,
   findLoginUser,
   isRegisteredIdentifier,

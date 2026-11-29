@@ -40,7 +40,7 @@ export const tripFromAssignment = (assignment: IAssignment): ITrip => {
     assignment.itinerary.length,
   );
   const history = new Map(
-    assignment.statusHistory.map(item => [item.stopId, item.status]),
+    assignment.statusHistory.map(item => [item.stopId, item]),
   );
 
   const started =
@@ -65,14 +65,20 @@ export const tripFromAssignment = (assignment: IAssignment): ITrip => {
     startPlace: assignment.start.place,
     endTime: assignment.end.time,
     endPlace: assignment.end.place,
-    stops: assignment.itinerary.map((stop, index) => ({
-      id: `${assignment.id}-${index}-${stop.stopId}`,
-      stopId: stop.stopId,
-      name: stop.stop,
-      time: stop.time,
-      passengers: counts[index] ?? 0,
-      status: stopStatusFromHistory(history.get(stop.stopId)),
-    })),
+    stops: assignment.itinerary.map((stop, index) => {
+      const saved = history.get(stop.stopId);
+
+      return {
+        id: `${assignment.id}-${index}-${stop.stopId}`,
+        stopId: stop.stopId,
+        name: stop.stop,
+        time: stop.time,
+        passengers: counts[index] ?? 0,
+        status: stopStatusFromHistory(saved?.status),
+        arrivedAt: saved?.arrivedAt ?? null,
+        departedAt: saved?.departedAt ?? null,
+      };
+    }),
   };
 };
 
@@ -88,8 +94,18 @@ const historyStatus = (status: ITripStop['status']) => {
   return EAssignmentStopStatus.NotCompleted;
 };
 
+export const clockNow = () => {
+  const now = new Date();
+  const hours = String(now.getHours()).padStart(2, '0');
+  const minutes = String(now.getMinutes()).padStart(2, '0');
+
+  return `${hours}:${minutes}`;
+};
+
 export const stopHistoryFromTrip = (trip: ITrip): IAssignmentStopHistory[] =>
   trip.stops.map(stop => ({
     stopId: stop.stopId,
     status: historyStatus(stop.status),
+    ...(stop.arrivedAt ? { arrivedAt: stop.arrivedAt } : {}),
+    ...(stop.departedAt ? { departedAt: stop.departedAt } : {}),
   }));

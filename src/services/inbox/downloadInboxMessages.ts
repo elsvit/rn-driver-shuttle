@@ -17,6 +17,7 @@ const toMessage = (message: IInboxMessage): IInboxMessage => {
     typeof message.id !== 'string' ||
     typeof message.userId !== 'string' ||
     typeof message.userName !== 'string' ||
+    typeof message.avatarUrl !== 'string' ||
     typeof message.title !== 'string' ||
     typeof message.body !== 'string' ||
     typeof message.time !== 'string' ||
@@ -30,6 +31,7 @@ const toMessage = (message: IInboxMessage): IInboxMessage => {
     id: message.id,
     userId: message.userId,
     userName: message.userName,
+    avatarUrl: message.avatarUrl,
     title: message.title,
     body: message.body,
     time: message.time,

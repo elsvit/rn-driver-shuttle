@@ -13,7 +13,8 @@ import { Screen } from '~/components/blocks/Screen';
 import { MoreItem } from '~/components/more';
 import type { BottomTabSvgProps } from '~/components/ui/BottomTab';
 import { Button } from '~/components/ui/Button';
-import { useTabScreenListBottomPadding } from '~/hooks/useTabBarBottomInset';
+import { IS_ANDROID } from '~/constants/settings';
+import { useTabBarHeight } from '~/hooks/useTabBarBottomInset';
 import { clearStoredSession } from '~/services/session';
 import { persistor } from '~/store';
 import { clearAssignments } from '~/store/assignments';
@@ -40,7 +41,8 @@ const MORE_ITEMS: {
 export default function MoreTab() {
   const router = useRouter();
   const dispatch = useDispatch();
-  const listBottomPadding = useTabScreenListBottomPadding();
+  const tabBarHeight = useTabBarHeight();
+  const logoutBottom = IS_ANDROID ? tabBarHeight + spacing(2) : spacing(4);
 
   const handleLogout = () => {
     dispatch(clearSession());
@@ -56,7 +58,7 @@ export default function MoreTab() {
   return (
     <Screen title="More" showAccount>
       <View style={styles.body}>
-        <ScrollView contentContainerStyle={styles.content}>
+        <ScrollView style={styles.list} contentContainerStyle={styles.content}>
           {MORE_ITEMS.map(item => (
             <MoreItem
               key={item.href}
@@ -66,7 +68,7 @@ export default function MoreTab() {
             />
           ))}
         </ScrollView>
-        <View style={[styles.logout, { paddingBottom: listBottomPadding }]}>
+        <View style={[styles.logout, { paddingBottom: logoutBottom }]}>
           <Button
             mode="text"
             buttonColor="transparent"
@@ -86,6 +88,9 @@ export default function MoreTab() {
 
 const styles = StyleSheet.create({
   body: {
+    flex: 1,
+  },
+  list: {
     flex: 1,
   },
   content: {

@@ -1,9 +1,11 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Image, Pressable, StyleSheet, View } from 'react-native';
 
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Text } from '~/components/ui/Text';
-import { selectSession } from '~/store/auth';
+import driverAssignments from '~/data/driverAssignments.json';
+import { selectDriver, selectSession } from '~/store/auth';
 import { markMessageRead } from '~/store/inbox';
 import { Colors, spacing } from '~/styles';
 import type { IInboxMessage } from '~/types/IInboxMessage';
@@ -16,20 +18,29 @@ type Props = {
 export const InboxItem = ({ message }: Props) => {
   const dispatch = useDispatch();
   const session = useSelector(selectSession);
+  const driver = useSelector(selectDriver);
   const isMine = message.userId === session?.id;
+  const isDriver =
+    message.userId === (driver?.id ?? driverAssignments.driver.id);
+  const alignRight = isMine || isDriver;
 
   return (
     <Pressable
       style={[
         styles.card,
         message.isUrgent ? styles.urgent : null,
-        isMine ? styles.mine : styles.incoming,
+        alignRight ? styles.mine : styles.incoming,
       ]}
       onPress={() => dispatch(markMessageRead(message.id))}
     >
       <View style={styles.header}>
         <View style={styles.titleRow}>
           {message.unread ? <View style={styles.unread} /> : null}
+          <Image
+            source={{ uri: message.avatarUrl }}
+            style={styles.avatar}
+            accessibilityIgnoresInvertColors
+          />
           <Text weight="bold" style={styles.title}>
             {isMine ? 'Me' : message.userName}
           </Text>
@@ -38,7 +49,16 @@ export const InboxItem = ({ message }: Props) => {
           {assignmentClockTime(message.time)}
         </Text>
       </View>
-      <Text style={styles.body}>{message.body}</Text>
+      <View style={styles.bodyRow}>
+        {message.isUrgent ? (
+          <MaterialCommunityIcons
+            name="alert-circle-outline"
+            size={18}
+            color={Colors.red600}
+          />
+        ) : null}
+        <Text style={styles.body}>{message.body}</Text>
+      </View>
     </Pressable>
   );
 };
@@ -56,10 +76,10 @@ const styles = StyleSheet.create({
     borderColor: Colors.red600,
   },
   mine: {
-    marginRight: spacing(4),
+    marginLeft: spacing(4),
   },
   incoming: {
-    marginLeft: spacing(4),
+    marginRight: spacing(4),
   },
   header: {
     flexDirection: 'row',
@@ -78,6 +98,11 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     backgroundColor: Colors.blue500,
   },
+  avatar: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+  },
   title: {
     flex: 1,
     color: Colors.grey900,
@@ -85,7 +110,13 @@ const styles = StyleSheet.create({
   time: {
     color: Colors.grey500,
   },
+  bodyRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: spacing(1),
+  },
   body: {
+    flex: 1,
     color: Colors.grey700,
   },
 });

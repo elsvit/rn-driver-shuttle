@@ -52,6 +52,7 @@ const sessionForContact = (
     name: matchedDriver?.name ?? '',
     email: normalizedEmail,
     phone: normalizedPhone,
+    avatarUrl: matchedDriver?.avatarUrl ?? null,
   };
 };
 
@@ -92,11 +93,34 @@ export const findLoginUser = (identifier: string, password: string) =>
 export const isRegisteredIdentifier = (identifier: string) =>
   users.some(user => matchesIdentifier(user, identifier));
 
+export const avatarForSession = (session: ISessionUser | null) => {
+  if (!session) {
+    return null;
+  }
+
+  if (session.avatarUrl) {
+    return session.avatarUrl;
+  }
+
+  const loginUser = users.find(user => user.id === session.id);
+
+  if (loginUser?.avatarUrl) {
+    return loginUser.avatarUrl;
+  }
+
+  if (session.id === driver.id) {
+    return driver.avatarUrl;
+  }
+
+  return null;
+};
+
 export const toSessionUser = (user: ILoginUser): ISessionUser => ({
   id: user.id,
   name: user.name,
   email: user.email?.trim().toLowerCase() || null,
   phone: user.phone?.trim() || null,
+  avatarUrl: user.avatarUrl,
 });
 
 export const sessionFromSignUp = (identifier: string): ISessionUser => {

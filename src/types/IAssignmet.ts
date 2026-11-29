@@ -42,6 +42,8 @@ export enum EAssignmentStopStatus {
 export interface IAssignmentStopHistory {
   stopId: string;
   status: EAssignmentStopStatus;
+  arrivedAt?: string;
+  departedAt?: string;
 }
 
 export interface IAssignment {

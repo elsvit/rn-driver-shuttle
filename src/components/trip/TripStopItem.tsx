@@ -5,7 +5,11 @@ import { useDispatch } from 'react-redux';
 
 import { Button } from '~/components/ui/Button';
 import { Text } from '~/components/ui/Text';
-import { pressStopDone, pressStopSkip } from '~/store/trip';
+import {
+  pressStopArrived,
+  pressStopDeparted,
+  pressStopSkip,
+} from '~/store/trip';
 import { Colors, spacing } from '~/styles';
 import { ETripStopStatus, type ITripStop } from '~/types/ITrip';
 
@@ -42,10 +46,15 @@ export const TripStopItem = ({
 }: Props) => {
   const dispatch = useDispatch();
   const isEndpoint = index === 0 || isLast;
-  const showDone = isEndpoint || stop.status !== ETripStopStatus.Skipped;
-  const showSkip = !isEndpoint && stop.status !== ETripStopStatus.Done;
   const skipped = stop.status === ETripStopStatus.Skipped;
-  const doneConfirmed = stop.status === ETripStopStatus.Done;
+  const showArrive =
+    !stop.arrivedAt &&
+    !skipped &&
+    stop.status !== ETripStopStatus.Done &&
+    stop.status !== ETripStopStatus.DoneOpen;
+  const showDepart = Boolean(stop.arrivedAt) && !stop.departedAt && !isLast;
+  const showSkip =
+    !isEndpoint && !stop.arrivedAt && stop.status !== ETripStopStatus.Done;
 
   return (
     <View style={styles.row}>
@@ -85,22 +94,57 @@ export const TripStopItem = ({
           </Text>
         </View>
         */}
-        {readOnly || !actionsEnabled ? null : (
+        {readOnly || !actionsEnabled ? (
+          stop.arrivedAt || stop.departedAt ? (
+            <View style={styles.actions}>
+              {stop.arrivedAt ? (
+                <Text variant="bodyMedium" style={styles.stamp}>
+                  Arrived: {stop.arrivedAt}
+                </Text>
+              ) : null}
+              {stop.departedAt ? (
+                <Text variant="bodyMedium" style={styles.stamp}>
+                  Departed: {stop.departedAt}
+                </Text>
+              ) : null}
+            </View>
+          ) : null
+        ) : (
           <View style={styles.actions}>
-            {showDone ? (
+            {stop.arrivedAt ? (
+              <Text variant="bodyMedium" style={styles.stamp}>
+                Arrived: {stop.arrivedAt}
+              </Text>
+            ) : showArrive ? (
               <Button
-                buttonColor={
-                  doneConfirmed ? Colors.brightGreen500 : Colors.green200
-                }
-                textColor={doneConfirmed ? Colors.green900 : Colors.green800}
+                buttonColor={Colors.green200}
+                textColor={Colors.green800}
                 style={styles.action}
                 contentStyle={styles.actionContent}
                 labelStyle={styles.actionLabel}
                 onPress={() =>
-                  locked ? onLocked?.() : dispatch(pressStopDone(stop.id))
+                  locked ? onLocked?.() : dispatch(pressStopArrived(stop.id))
                 }
               >
-                Done
+                Arrived
+              </Button>
+            ) : null}
+            {stop.departedAt ? (
+              <Text variant="bodyMedium" style={styles.stamp}>
+                Departed: {stop.departedAt}
+              </Text>
+            ) : showDepart ? (
+              <Button
+                buttonColor={Colors.green200}
+                textColor={Colors.green800}
+                style={styles.action}
+                contentStyle={styles.actionContent}
+                labelStyle={styles.actionLabel}
+                onPress={() =>
+                  locked ? onLocked?.() : dispatch(pressStopDeparted(stop.id))
+                }
+              >
+                Departed
               </Button>
             ) : null}
             {showSkip ? (
@@ -169,6 +213,7 @@ const styles = StyleSheet.create({
   actions: {
     flexDirection: 'row',
     flexWrap: 'wrap',
+    alignItems: 'center',
     gap: spacing(2),
     marginTop: spacing(1),
   },
@@ -181,5 +226,8 @@ const styles = StyleSheet.create({
   actionLabel: {
     marginVertical: 0,
     lineHeight: 18,
+  },
+  stamp: {
+    color: Colors.green600,
   },
 });

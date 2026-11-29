@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import { avatarForSession } from '~/services/auth';
 import type { ISessionUser } from '~/types/ILoginUser';
 
 const ONBOARDING_KEY = 'rn-driver-shuttle.onboardingCompleted';
@@ -27,7 +28,12 @@ const parseSession = (value: string | null): ISessionUser | null => {
       return null;
     }
 
-    return parsed as ISessionUser;
+    const session = parsed as ISessionUser;
+
+    return {
+      ...session,
+      avatarUrl: avatarForSession(session),
+    };
   } catch {
     return null;
   }

@@ -12,6 +12,8 @@ export interface ITripStop {
   time: string;
   passengers: number;
   status: ETripStopStatus;
+  arrivedAt: string | null;
+  departedAt: string | null;
 }
 
 export interface ITrip {
