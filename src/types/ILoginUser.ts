@@ -4,6 +4,7 @@ export interface ILoginUser {
   email: string | null;
   phone: string | null;
   password: string;
+  avatarUrl: string;
 }
 
 export interface ISessionUser {
@@ -11,4 +12,5 @@ export interface ISessionUser {
   name: string;
   email: string | null;
   phone: string | null;
+  avatarUrl: string | null;
 }

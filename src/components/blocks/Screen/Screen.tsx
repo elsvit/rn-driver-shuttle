@@ -13,6 +13,7 @@ import { useSelector } from 'react-redux';
 import { ChevronLeftIcon } from '~/assets/svg/tabs';
 import { IconButton } from '~/components/ui/IconButton';
 import { Text } from '~/components/ui/Text';
+import { avatarForSession } from '~/services/auth';
 import { selectSession } from '~/store/auth';
 import { Colors, spacing } from '~/styles';
 
@@ -42,6 +43,7 @@ export function Screen({
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const session = useSelector(selectSession);
+  const avatarUrl = avatarForSession(session);
 
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
@@ -88,11 +90,19 @@ export function Screen({
             >
               {session.name}
             </Text>
-            <View style={styles.avatar}>
-              <Text weight="bold" style={styles.avatarText}>
-                {initialsFor(session.name)}
-              </Text>
-            </View>
+            {avatarUrl ? (
+              <Image
+                source={{ uri: avatarUrl }}
+                style={styles.avatarImage}
+                accessibilityIgnoresInvertColors
+              />
+            ) : (
+              <View style={styles.avatar}>
+                <Text weight="bold" style={styles.avatarText}>
+                  {initialsFor(session.name)}
+                </Text>
+              </View>
+            )}
           </View>
         ) : null}
       </View>
@@ -158,6 +168,11 @@ const styles = StyleSheet.create({
   },
   avatarText: {
     color: Colors.blue600,
+  },
+  avatarImage: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
   },
   body: {
     flex: 1,

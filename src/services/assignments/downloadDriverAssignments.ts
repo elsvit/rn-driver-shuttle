@@ -52,7 +52,23 @@ const toStopHistory = (entries: unknown): IAssignmentStopHistory[] => {
       return [];
     }
 
-    return [{ stopId, status: status as EAssignmentStopStatus }];
+    const arrivedAt =
+      'arrivedAt' in entry && typeof entry.arrivedAt === 'string'
+        ? entry.arrivedAt
+        : undefined;
+    const departedAt =
+      'departedAt' in entry && typeof entry.departedAt === 'string'
+        ? entry.departedAt
+        : undefined;
+
+    return [
+      {
+        stopId,
+        status: status as EAssignmentStopStatus,
+        ...(arrivedAt ? { arrivedAt } : {}),
+        ...(departedAt ? { departedAt } : {}),
+      },
+    ];
   });
 };
 
