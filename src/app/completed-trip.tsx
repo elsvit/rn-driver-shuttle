@@ -34,7 +34,7 @@ export default function CompletedTripScreen() {
           ]}
           showsVerticalScrollIndicator={false}
         >
-          <TripDetails trip={trip} readOnly />
+          <TripDetails trip={trip} status={assignment?.status} readOnly />
         </ScrollView>
       ) : (
         <View style={styles.empty}>

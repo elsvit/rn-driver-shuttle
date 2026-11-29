@@ -73,6 +73,7 @@ export const TripStopItem = ({
             {stop.time}
           </Text>
         </View>
+        {/* temporary: passengers hidden
         <View style={styles.infoRow}>
           <MaterialCommunityIcons
             name="account-group-outline"
@@ -83,6 +84,7 @@ export const TripStopItem = ({
             {stop.passengers} passengers
           </Text>
         </View>
+        */}
         {readOnly || !actionsEnabled ? null : (
           <View style={styles.actions}>
             {showDone ? (

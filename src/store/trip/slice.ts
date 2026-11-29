@@ -31,6 +31,12 @@ export const tripSlice = createSlice({
         state.trip.started = true;
       }
     },
+    markTripArrived: state => {
+      if (state.trip) {
+        state.trip.started = true;
+        state.trip.arrived = true;
+      }
+    },
     pressStopDone: (state, action: PayloadAction<string>) => {
       const stops = state.trip?.stops ?? [];
       const index = stops.findIndex(stop => stop.id === action.payload);
@@ -94,6 +100,7 @@ export const tripSlice = createSlice({
 export const {
   startTrip,
   markTripStarted,
+  markTripArrived,
   pressStopDone,
   pressStopSkip,
   endTrip,

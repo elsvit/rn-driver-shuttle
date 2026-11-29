@@ -17,6 +17,7 @@ export interface ITripStop {
 export interface ITrip {
   assignmentId: string;
   started: boolean;
+  arrived: boolean;
   donePressed: boolean;
   client: string;
   busPlate: string;

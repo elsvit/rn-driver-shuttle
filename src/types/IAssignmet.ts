@@ -1,6 +1,8 @@
 export enum EAssignmentStatus {
   NotStarted = 'not_started',
   Selected = 'selected',
+  OnTheWay = 'on_the_way',
+  ArrivedAtPickup = 'arrived_at_pickup',
   InProgress = 'in_progress',
   Completed = 'completed',
   Cancelled = 'cancelled',

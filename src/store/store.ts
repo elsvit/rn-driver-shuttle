@@ -18,9 +18,14 @@ import hardSet from 'redux-persist/lib/stateReconciler/hardSet';
 import { createSagaMiddleware } from 'redux-saga';
 import { all } from 'redux-saga/effects';
 
+import { EAssignmentStatus } from '~/types/IAssignmet';
 import { stopHistoryFromTrip } from '~/utils/trip';
 
-import { assignmentsSlice, setAssignmentStopHistory } from './assignments';
+import {
+  assignmentsSlice,
+  setAssignmentStopHistory,
+  updateAssignmentStatus,
+} from './assignments';
 import assignmentsSagas from './assignments/sagas';
 import type { IStateAssignments } from './assignments/types';
 import { authSlice } from './auth';
@@ -69,6 +74,15 @@ const syncAssignmentStopHistory: Middleware<unknown, IState> =
             statusHistory: stopHistoryFromTrip(trip),
           }),
         );
+
+        if (String(action.type) === pressStopDone.type && trip.donePressed) {
+          storeApi.dispatch(
+            updateAssignmentStatus({
+              id: trip.assignmentId,
+              status: EAssignmentStatus.InProgress,
+            }),
+          );
+        }
       }
     }
 
