@@ -7,6 +7,7 @@ import type { IStateInbox } from './types';
 
 const initialState: IStateInbox = {
   items: [],
+  hasMore: false,
 };
 
 const keepReadMessages = (
@@ -28,17 +29,47 @@ export const inboxSlice = createSlice({
   reducers: {
     fetchInbox: (
       state,
-      _action: PayloadAction<{ markRead?: boolean } | undefined>,
+      _action: PayloadAction<
+        { offset: number; markRead?: boolean } | undefined
+      >,
     ) => state,
     setInboxMessages: (
       state,
-      action: PayloadAction<{ messages: IInboxMessage[]; markRead?: boolean }>,
+      action: PayloadAction<{
+        messages: IInboxMessage[];
+        offset: number;
+        hasMore: boolean;
+        markRead?: boolean;
+      }>,
     ) => {
-      const messages = keepReadMessages(action.payload.messages, state.items);
+      const kept = keepReadMessages(action.payload.messages, state.items);
+      const messages = action.payload.markRead
+        ? kept.map(message => ({ ...message, unread: false }))
+        : kept;
 
-      state.items = action.payload.markRead
-        ? messages.map(message => ({ ...message, unread: false }))
-        : messages;
+      if (action.payload.offset === 0) {
+        const pageIds = new Set(messages.map(message => message.id));
+        const loadedMore = state.items.length > messages.length;
+        const rest = loadedMore
+          ? state.items.filter(message => !pageIds.has(message.id))
+          : [];
+
+        state.items = [...messages, ...rest];
+
+        if (!loadedMore) {
+          state.hasMore = action.payload.hasMore;
+        }
+
+        return;
+      }
+
+      const known = new Set(state.items.map(message => message.id));
+
+      state.items = [
+        ...state.items,
+        ...messages.filter(message => !known.has(message.id)),
+      ];
+      state.hasMore = action.payload.hasMore;
     },
     markMessageRead: (state, action: PayloadAction<string>) => {
       const message = state.items.find(item => item.id === action.payload);
@@ -54,6 +85,7 @@ export const inboxSlice = createSlice({
     },
     clearInbox: state => {
       state.items = [];
+      state.hasMore = false;
     },
   },
 });

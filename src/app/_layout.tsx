@@ -22,7 +22,7 @@ function AppNavigator() {
   useEffect(() => {
     void readAppSession().then(session => {
       dispatch(hydrateAppSession(session));
-      dispatch(fetchInbox());
+      dispatch(fetchInbox({ offset: 0 }));
       setHydrated(true);
     });
   }, [dispatch]);
@@ -33,7 +33,7 @@ function AppNavigator() {
     }
 
     const timer = setInterval(() => {
-      dispatch(fetchInbox());
+      dispatch(fetchInbox({ offset: 0 }));
     }, INBOX_REFRESH_MS);
 
     return () => clearInterval(timer);

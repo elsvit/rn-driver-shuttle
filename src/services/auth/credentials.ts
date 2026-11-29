@@ -2,8 +2,9 @@ import driverAssignments from '~/data/driverAssignments.json';
 import loginData from '~/data/login.json';
 import type { IDriver } from '~/types/IAssignmet';
 import type { ILoginUser, ISessionUser } from '~/types/ILoginUser';
+import { isEmail } from '~/utils/check';
 
-const users = loginData.users as ILoginUser[];
+const users: ILoginUser[] = loginData.users;
 const driver = driverAssignments.driver as IDriver;
 
 const digits = (value: string) => value.replace(/\D/g, '');
@@ -57,7 +58,7 @@ const sessionForContact = (
 const matchesIdentifier = (user: ILoginUser, identifier: string) => {
   const trimmed = identifier.trim();
 
-  if (trimmed.includes('@')) {
+  if (isEmail(trimmed)) {
     return user.email?.toLowerCase() === trimmed.toLowerCase();
   }
 
@@ -91,12 +92,16 @@ export const findLoginUser = (identifier: string, password: string) =>
 export const isRegisteredIdentifier = (identifier: string) =>
   users.some(user => matchesIdentifier(user, identifier));
 
-export const toSessionUser = (user: ILoginUser): ISessionUser =>
-  sessionForContact(user.email, user.phone);
+export const toSessionUser = (user: ILoginUser): ISessionUser => ({
+  id: user.id,
+  name: user.name,
+  email: user.email?.trim().toLowerCase() || null,
+  phone: user.phone?.trim() || null,
+});
 
 export const sessionFromSignUp = (identifier: string): ISessionUser => {
   const trimmed = identifier.trim();
-  const isEmail = trimmed.includes('@');
+  const email = isEmail(trimmed);
 
-  return sessionForContact(isEmail ? trimmed : null, isEmail ? null : trimmed);
+  return sessionForContact(email ? trimmed : null, email ? null : trimmed);
 };

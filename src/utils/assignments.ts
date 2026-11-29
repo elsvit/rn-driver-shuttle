@@ -87,7 +87,7 @@ export const isAssignmentToday = (isoTime: string) =>
 export const isAssignmentFromToday = (isoTime: string) =>
   isoTime.slice(0, 10) >= dateKey();
 
-const dateKey = (offsetDays = 0) => {
+export const dateKey = (offsetDays = 0) => {
   const date = new Date();
   date.setDate(date.getDate() + offsetDays);
   const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -96,7 +96,7 @@ const dateKey = (offsetDays = 0) => {
   return `${date.getFullYear()}-${month}-${day}`;
 };
 
-const formatDateTitle = (isoDate: string) => {
+export const formatDateTitle = (isoDate: string) => {
   const [year, month, day] = isoDate.split('-').map(Number);
   const date = new Date(year, month - 1, day);
 

@@ -1,7 +1,10 @@
 export interface IInboxMessage {
   id: string;
+  userId: string;
+  userName: string;
   title: string;
   body: string;
   time: string;
-  unread: boolean;
+  unread?: boolean;
+  isUrgent?: boolean;
 }
