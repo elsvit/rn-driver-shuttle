@@ -23,10 +23,18 @@ type Props = {
 const STATUS_COLOR: Record<EAssignmentStatus, string> = {
   [EAssignmentStatus.NotStarted]: Colors.grey500,
   [EAssignmentStatus.Selected]: Colors.violet600,
+  [EAssignmentStatus.OnTheWay]: Colors.blue600,
+  [EAssignmentStatus.ArrivedAtPickup]: Colors.orange600,
   [EAssignmentStatus.InProgress]: Colors.blue600,
   [EAssignmentStatus.Completed]: Colors.green600,
   [EAssignmentStatus.Cancelled]: Colors.red600,
 };
+
+const ACTIVE_TRIP_STATUSES = new Set<EAssignmentStatus>([
+  EAssignmentStatus.OnTheWay,
+  EAssignmentStatus.ArrivedAtPickup,
+  EAssignmentStatus.InProgress,
+]);
 
 export const AssignmentsItem = ({ item }: Props) => {
   const dispatch = useDispatch();
@@ -70,7 +78,7 @@ export const AssignmentsItem = ({ item }: Props) => {
       return;
     }
 
-    if (item.status === EAssignmentStatus.InProgress) {
+    if (ACTIVE_TRIP_STATUSES.has(item.status)) {
       dispatch(startTrip(item));
       router.navigate('/(tabs)/trip');
       return;
@@ -92,12 +100,11 @@ export const AssignmentsItem = ({ item }: Props) => {
         <Text weight="bold" style={styles.client} numberOfLines={2}>
           {item.client}
         </Text>
-        <Text variant="bodyMedium" style={styles.meta}>
-          {assignmentClockTime(item.start.time)} –{' '}
-          {assignmentClockTime(item.end.time)}
+        <Text variant="bodyMedium" style={styles.meta} numberOfLines={1}>
+          {assignmentClockTime(item.start.time)} - {item.start.place}
         </Text>
         <Text variant="bodyMedium" style={styles.meta} numberOfLines={1}>
-          {item.start.place}
+          {assignmentClockTime(item.end.time)} - {item.end.place}
         </Text>
         <Text variant="bodySmall" style={styles.bus}>
           {item.bus.plate} · {item.passengers} passengers

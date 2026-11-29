@@ -1,5 +1,5 @@
 import type { PayloadAction } from '@reduxjs/toolkit';
-import { call, put } from 'redux-saga/effects';
+import { call, delay, put } from 'redux-saga/effects';
 
 import { DOWNLOAD_ASSIGNMENTS } from '~/constants/settings';
 import {
@@ -11,8 +11,15 @@ import { takeLatestWithFetchable } from '~/store/helpers';
 
 import { fetchAssignments, setAssignmentsPage } from './slice';
 
+const LOAD_MORE_DELAY_MS = 600;
+
 function* fetchAssignmentsSaga(action: PayloadAction<{ offset: number }>) {
   const offset = action.payload.offset;
+
+  if (offset > 0) {
+    yield delay(LOAD_MORE_DELAY_MS);
+  }
+
   const data: AssignmentsPage = yield call(downloadDriverAssignments, {
     offset,
     limit: DOWNLOAD_ASSIGNMENTS,

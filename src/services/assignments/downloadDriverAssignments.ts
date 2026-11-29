@@ -7,6 +7,7 @@ import {
   type IAssignmentStopHistory,
   type IDriver,
 } from '~/types/IAssignmet';
+import { isAssignmentFromToday } from '~/utils/assignments';
 
 export type AssignmentsPage = {
   driver: IDriver;
@@ -72,6 +73,7 @@ export const downloadDriverAssignments = async ({
       status: toAssignmentStatus(assignment.status),
       statusHistory: toStopHistory(assignment.statusHistory),
     }))
+    .filter(assignment => isAssignmentFromToday(assignment.start.time))
     .sort((left, right) => left.start.time.localeCompare(right.start.time));
   const page = assignments.slice(offset, offset + limit);
 

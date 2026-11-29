@@ -117,7 +117,9 @@ const styles = StyleSheet.create({
     height: spacing(2),
   },
   footer: {
-    height: 64,
+    height: 72,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   message: {
     paddingHorizontal: spacing(4),

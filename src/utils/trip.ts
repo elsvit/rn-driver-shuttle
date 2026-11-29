@@ -43,9 +43,17 @@ export const tripFromAssignment = (assignment: IAssignment): ITrip => {
     assignment.statusHistory.map(item => [item.stopId, item.status]),
   );
 
+  const started =
+    assignment.status === EAssignmentStatus.OnTheWay ||
+    assignment.status === EAssignmentStatus.ArrivedAtPickup ||
+    assignment.status === EAssignmentStatus.InProgress;
+
   return {
     assignmentId: assignment.id,
-    started: assignment.status === EAssignmentStatus.InProgress,
+    started,
+    arrived:
+      assignment.status === EAssignmentStatus.ArrivedAtPickup ||
+      assignment.status === EAssignmentStatus.InProgress,
     donePressed: assignment.statusHistory.some(
       item => item.status === EAssignmentStopStatus.Done,
     ),

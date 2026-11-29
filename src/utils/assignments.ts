@@ -11,6 +11,8 @@ export type AssignmentDateSection = {
 const STATUS_LABEL: Record<EAssignmentStatus, string> = {
   [EAssignmentStatus.NotStarted]: 'Not started',
   [EAssignmentStatus.Selected]: 'Selected',
+  [EAssignmentStatus.OnTheWay]: 'On the way',
+  [EAssignmentStatus.ArrivedAtPickup]: 'Arrived at pickup',
   [EAssignmentStatus.InProgress]: 'In progress',
   [EAssignmentStatus.Completed]: 'Completed',
   [EAssignmentStatus.Cancelled]: 'Cancelled',
@@ -18,6 +20,17 @@ const STATUS_LABEL: Record<EAssignmentStatus, string> = {
 
 export const assignmentStatusLabel = (status: EAssignmentStatus) =>
   STATUS_LABEL[status];
+
+export const tripCardStatusLabel = (status: EAssignmentStatus) => {
+  if (
+    status === EAssignmentStatus.NotStarted ||
+    status === EAssignmentStatus.Selected
+  ) {
+    return 'Not started';
+  }
+
+  return assignmentStatusLabel(status);
+};
 
 export const assignmentClockTime = (isoTime?: string) =>
   isoTime ? isoTime.slice(11, 16) : '';
@@ -27,16 +40,22 @@ export const groupAssignmentsByDate = (
 ): AssignmentDateSection[] => {
   const groups = new Map<string, IAssignment[]>();
 
+  const today = dateKey();
+
   [...assignments]
     .sort((left, right) => left.start.time.localeCompare(right.start.time))
     .forEach(assignment => {
       const date = assignment.start.time.slice(0, 10);
+
+      if (date < today) {
+        return;
+      }
+
       const items = groups.get(date) ?? [];
       items.push(assignment);
       groups.set(date, items);
     });
 
-  const today = dateKey();
   const tomorrow = dateKey(1);
 
   return [...groups.entries()].map(([date, data]) => ({
@@ -49,8 +68,12 @@ export const groupAssignmentsByDate = (
 };
 
 export const getCurrentAssignment = (assignments: IAssignment[]) =>
-  assignments.find(
-    assignment => assignment.status === EAssignmentStatus.InProgress,
+  assignments.find(assignment =>
+    [
+      EAssignmentStatus.OnTheWay,
+      EAssignmentStatus.ArrivedAtPickup,
+      EAssignmentStatus.InProgress,
+    ].includes(assignment.status),
   ) ??
   assignments.find(
     assignment => assignment.status === EAssignmentStatus.NotStarted,
@@ -60,6 +83,9 @@ export const getCurrentAssignment = (assignments: IAssignment[]) =>
 
 export const isAssignmentToday = (isoTime: string) =>
   isoTime.slice(0, 10) === dateKey();
+
+export const isAssignmentFromToday = (isoTime: string) =>
+  isoTime.slice(0, 10) >= dateKey();
 
 const dateKey = (offsetDays = 0) => {
   const date = new Date();

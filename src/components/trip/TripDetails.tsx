@@ -5,13 +5,25 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Button, ButtonColors } from '~/components/ui/Button';
 import { Text } from '~/components/ui/Text';
 import { Colors, spacing } from '~/styles';
+import { EAssignmentStatus } from '~/types/IAssignmet';
 import type { ITrip } from '~/types/ITrip';
-import { assignmentClockTime } from '~/utils/assignments';
+import { assignmentClockTime, tripCardStatusLabel } from '~/utils/assignments';
 
 import { TripStopItem } from './TripStopItem';
 
+const STATUS_COLOR: Record<EAssignmentStatus, string> = {
+  [EAssignmentStatus.NotStarted]: Colors.grey500,
+  [EAssignmentStatus.Selected]: Colors.grey500,
+  [EAssignmentStatus.OnTheWay]: Colors.blue600,
+  [EAssignmentStatus.ArrivedAtPickup]: Colors.orange600,
+  [EAssignmentStatus.InProgress]: Colors.blue600,
+  [EAssignmentStatus.Completed]: Colors.green600,
+  [EAssignmentStatus.Cancelled]: Colors.red600,
+};
+
 type Props = {
   trip: ITrip;
+  status?: EAssignmentStatus;
   readOnly?: boolean;
   locked?: boolean;
   onLocked?: () => void;
@@ -37,6 +49,7 @@ const InfoRow = ({
 
 export const TripDetails = ({
   trip,
+  status = EAssignmentStatus.NotStarted,
   readOnly = false,
   locked = false,
   onLocked,
@@ -45,10 +58,26 @@ export const TripDetails = ({
   onEndTrip,
 }: Props) => {
   const stops = trip.stops ?? [];
+  const statusColor = STATUS_COLOR[status];
+  const startLabel = trip.started ? 'Arrived' : 'Start';
+  const arrived =
+    trip.arrived ||
+    status === EAssignmentStatus.ArrivedAtPickup ||
+    status === EAssignmentStatus.InProgress ||
+    status === EAssignmentStatus.Completed;
 
   return (
     <View style={styles.root}>
       <View style={styles.summary}>
+        <View style={[styles.status, { borderColor: statusColor }]}>
+          <Text
+            variant="bodySmall"
+            weight="medium"
+            style={{ color: statusColor }}
+          >
+            {tripCardStatusLabel(status)}
+          </Text>
+        </View>
         <Text variant="titleMedium" weight="bold">
           {trip.client}
         </Text>
@@ -85,9 +114,10 @@ export const TripDetails = ({
                 <Button
                   isFullSize
                   bgColor={ButtonColors.Green}
+                  disabled={arrived}
                   onPress={onStart}
                 >
-                  Start
+                  {startLabel}
                 </Button>
               </View>
             </View>
@@ -122,6 +152,13 @@ const styles = StyleSheet.create({
   bus: {
     color: Colors.grey700,
     marginBottom: spacing(1),
+  },
+  status: {
+    alignSelf: 'flex-start',
+    borderWidth: 1,
+    borderRadius: 999,
+    paddingHorizontal: spacing(2),
+    paddingVertical: spacing(1),
   },
   summary: {
     backgroundColor: Colors.white,
