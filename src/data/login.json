@@ -1,10 +1,16 @@
 {
   "users": [
     {
+      "id": "drv-014",
       "email": "driver@example.com",
+      "name": "Test Driver",
+      "phone": null,
       "password": "Password1!"
     },
     {
+      "id": "usr-phone",
+      "name": "Luis Ortega",
+      "email": null,
       "phone": "+34600111222",
       "password": "Password1!"
     }

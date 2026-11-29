@@ -19,7 +19,10 @@ import {
   TAB_BAR_PADDING_TOP,
   useTabBarBottomInset,
 } from '~/hooks/useTabBarBottomInset';
-import { selectUnreadMessageCount } from '~/store/inbox';
+import {
+  selectHasUnreadUrgentMessage,
+  selectUnreadMessageCount,
+} from '~/store/inbox';
 import { Colors } from '~/styles/colors';
 import { EMainTabs } from '~/types/ENavigation';
 
@@ -75,6 +78,7 @@ function MainTabIcon({
   compactLabel: boolean;
 }) {
   const unreadMessageCount = useSelector(selectUnreadMessageCount);
+  const hasUnreadUrgent = useSelector(selectHasUnreadUrgentMessage);
 
   return (
     <BottomTab
@@ -90,6 +94,7 @@ function MainTabIcon({
           ? unreadMessageCount
           : undefined
       }
+      badgeBackgroundColor={hasUnreadUrgent ? Colors.red500 : Colors.blue500}
     />
   );
 }

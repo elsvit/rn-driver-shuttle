@@ -1,37 +1,350 @@
 [
   {
+    "id": "msg-6_",
+    "userId": "dispatch",
+    "userName": "Marta Lopez",
+    "title": "Dispatch",
+    "body": "Route change: pick up the extra group at Central Bus Station before 18:30.",
+    "time": "2026-12-03T18:20:00+01:00",
+    "unread": true,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-7_",
+    "userId": "drv-014",
+    "userName": "Test Driver",
+    "title": "Me",
+    "body": "On the way to Central Bus Station. Traffic is light.",
+    "time": "2026-12-03T17:05:00+01:00",
+    "unread": true
+  },
+  {
+    "id": "msg-8_",
+    "userId": "depot",
+    "userName": "Carlos Ruiz",
+    "title": "Depot",
+    "body": "Bus MKT-210 is fueled and waiting at bay 4.",
+    "time": "2026-12-03T12:40:00+01:00",
+    "unread": true
+  },
+  {
+    "id": "msg-9_",
+    "userId": "drv-014",
+    "userName": "Test Driver",
+    "title": "Me",
+    "body": "Finished the morning shuttle. Returning to the depot.",
+    "time": "2026-12-03T08:15:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-10",
+    "userId": "drv-014",
+    "userName": "Test Driver",
+    "title": "Me",
+    "body": "Last passenger dropped at Northfield. Heading back.",
+    "time": "2026-12-02T16:50:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-11",
+    "userId": "dispatch",
+    "userName": "Marta Lopez",
+    "title": "Dispatch",
+    "body": "Gate 2 closes at 16:00. Please arrive before 15:40.",
+    "time": "2026-12-02T15:10:00+01:00",
+    "unread": false,
+    "isUrgent": true
+  },
+  {
+    "id": "msg-12",
+    "userId": "northfield",
+    "userName": "Laura Klein",
+    "title": "Northfield Manufacturing",
+    "body": "The afternoon shift is waiting at the side entrance.",
+    "time": "2026-12-02T11:30:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-13",
+    "userId": "drv-014",
+    "userName": "Test Driver",
+    "title": "Me",
+    "body": "Arrived at the depot. Starting the vehicle check.",
+    "time": "2026-12-02T09:00:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-14",
+    "userId": "depot",
+    "userName": "Carlos Ruiz",
+    "title": "Depot",
+    "body": "Yesterday's closing report was filed.",
+    "time": "2026-12-02T07:20:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
     "id": "msg-1",
+    "userId": "dispatch",
+    "userName": "Marta Lopez",
     "title": "Dispatch",
     "body": "Your first shuttle tomorrow starts at 05:20 from Central Bus Station.",
-    "time": "18:00",
-    "unread": false
+    "time": "2026-12-01T18:00:00+01:00",
+    "unread": false,
+    "isUrgent": false
   },
   {
     "id": "msg-2",
+    "userId": "northfield",
+    "userName": "Laura Klein",
     "title": "Northfield Manufacturing",
     "body": "Gate 2 will be open from 06:00.",
-    "time": "17:40",
-    "unread": false
+    "time": "2026-12-01T17:40:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-15",
+    "userId": "drv-014",
+    "userName": "Test Driver",
+    "title": "Me",
+    "body": "All passengers are on board. Leaving Central Bus Station.",
+    "time": "2026-12-01T14:20:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-16",
+    "userId": "client",
+    "userName": "Sunday Market",
+    "title": "Sunday Market",
+    "body": "Please use the market lane. The main gate is closed.",
+    "time": "2026-12-01T11:05:00+01:00",
+    "unread": false,
+    "isUrgent": false
   },
   {
     "id": "msg-3",
+    "userId": "depot",
+    "userName": "Carlos Ruiz",
     "title": "Depot",
     "body": "Yesterday's closing report was received.",
-    "time": "09:15",
-    "unread": false
+    "time": "2026-12-01T09:15:00+01:00",
+    "unread": false,
+    "isUrgent": false
   },
   {
     "id": "msg-4",
+    "userId": "depot",
+    "userName": "Carlos Ruiz",
     "title": "Depot",
     "body": "Yesterday's closing report was received 3.",
-    "time": "09:15",
-    "unread": false
+    "time": "2026-12-01T09:15:00+01:00",
+    "unread": false,
+    "isUrgent": false
   },
   {
     "id": "msg-5",
+    "userId": "depot",
+    "userName": "Carlos Ruiz",
     "title": "Depot",
     "body": "Yesterday's closing report was received 3.",
-    "time": "09:15",
-    "unread": true
+    "time": "2026-12-01T09:15:00+01:00",
+    "unread": true,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-17",
+    "userId": "drv-014",
+    "userName": "Test Driver",
+    "title": "Me",
+    "body": "Evening shuttle completed. Bus is back in bay 4.",
+    "time": "2026-11-30T18:40:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-18",
+    "userId": "depot",
+    "userName": "Carlos Ruiz",
+    "title": "Depot",
+    "body": "Please leave the keys at the night desk.",
+    "time": "2026-11-30T16:15:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-19",
+    "userId": "drv-014",
+    "userName": "Test Driver",
+    "title": "Me",
+    "body": "Stopped for fuel. Continuing to Northfield.",
+    "time": "2026-11-30T13:00:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-20",
+    "userId": "client",
+    "userName": "Riverside School",
+    "title": "Riverside School",
+    "body": "Students will be ready at the side gate at 10:40.",
+    "time": "2026-11-30T10:30:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-21",
+    "userId": "dispatch",
+    "userName": "Marta Lopez",
+    "title": "Dispatch",
+    "body": "Your first stop tomorrow is Central Bus Station at 06:30.",
+    "time": "2026-11-30T08:05:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-22",
+    "userId": "drv-014",
+    "userName": "Test Driver",
+    "title": "Me",
+    "body": "Back at the depot. No issues on the last run.",
+    "time": "2026-11-29T19:10:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-23",
+    "userId": "depot",
+    "userName": "Carlos Ruiz",
+    "title": "Depot",
+    "body": "Bay 2 is free if you return before 16:00.",
+    "time": "2026-11-29T15:45:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-24",
+    "userId": "drv-014",
+    "userName": "Test Driver",
+    "title": "Me",
+    "body": "Picked up the market group. 18 passengers on board.",
+    "time": "2026-11-29T12:20:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-25",
+    "userId": "northfield",
+    "userName": "Laura Klein",
+    "title": "Northfield Manufacturing",
+    "body": "The morning crew has already gone through the gate.",
+    "time": "2026-11-29T09:30:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-26",
+    "userId": "drv-014",
+    "userName": "Test Driver",
+    "title": "Me",
+    "body": "Starting the Sunday market shuttle.",
+    "time": "2026-11-29T07:00:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-27",
+    "userId": "depot",
+    "userName": "Carlos Ruiz",
+    "title": "Depot",
+    "body": "Closing report received for Saturday.",
+    "time": "2026-11-28T18:00:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-28",
+    "userId": "drv-014",
+    "userName": "Test Driver",
+    "title": "Me",
+    "body": "Dropped the last group at the station.",
+    "time": "2026-11-28T14:40:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-29",
+    "userId": "client",
+    "userName": "Harbor Hotel",
+    "title": "Harbor Hotel",
+    "body": "Guests will meet the shuttle at the lobby doors.",
+    "time": "2026-11-28T11:15:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-30",
+    "userId": "dispatch",
+    "userName": "Marta Lopez",
+    "title": "Dispatch",
+    "body": "Saturday schedule is confirmed. First start is 06:15.",
+    "time": "2026-11-28T08:25:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-31",
+    "userId": "drv-014",
+    "userName": "Test Driver",
+    "title": "Me",
+    "body": "Vehicle check done. Ready for the evening run.",
+    "time": "2026-11-27T17:30:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-32",
+    "userId": "depot",
+    "userName": "Carlos Ruiz",
+    "title": "Depot",
+    "body": "Washer fluid was refilled on bus MKT-210.",
+    "time": "2026-11-27T13:10:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-33",
+    "userId": "drv-014",
+    "userName": "Test Driver",
+    "title": "Me",
+    "body": "Left the depot for the school shuttle.",
+    "time": "2026-11-27T09:50:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-34",
+    "userId": "client",
+    "userName": "Riverside School",
+    "title": "Riverside School",
+    "body": "Friday pickup stays at the side gate.",
+    "time": "2026-11-26T16:00:00+01:00",
+    "unread": false,
+    "isUrgent": false
+  },
+  {
+    "id": "msg-35",
+    "userId": "drv-014",
+    "userName": "Test Driver",
+    "title": "Me",
+    "body": "Noted. I will use the side gate on Friday.",
+    "time": "2026-11-26T10:20:00+01:00",
+    "unread": false,
+    "isUrgent": false
   }
 ]

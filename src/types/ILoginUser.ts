@@ -1,6 +1,8 @@
 export interface ILoginUser {
-  email?: string;
-  phone?: string;
+  id: string;
+  name: string;
+  email: string | null;
+  phone: string | null;
   password: string;
 }
 

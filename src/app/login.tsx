@@ -45,7 +45,7 @@ export default function LoginScreen() {
         subtitle="Login to access your account"
         submitLabel="Login"
         showForgot
-        initialIdentifier={testLogin?.email}
+        initialIdentifier={testLogin?.email ?? undefined}
         initialPassword={testLogin?.password}
         onSubmit={handleLogin}
         footerPrompt="Don't have an account?"
