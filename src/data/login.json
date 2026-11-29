@@ -5,14 +5,16 @@
       "email": "driver@example.com",
       "name": "Test Driver",
       "phone": null,
-      "password": "Password1!"
+      "password": "Password1!",
+      "avatarUrl": "https://i.pravatar.cc/150?img=12"
     },
     {
       "id": "usr-phone",
       "name": "Luis Ortega",
       "email": null,
       "phone": "+34600111222",
-      "password": "Password1!"
+      "password": "Password1!",
+      "avatarUrl": "https://i.pravatar.cc/150?img=5"
     }
   ]
 }

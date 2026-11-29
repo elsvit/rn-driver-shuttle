@@ -8,13 +8,7 @@ import { TripDetails } from '~/components/trip';
 import { Text } from '~/components/ui/Text';
 import { useTabScreenListBottomPadding } from '~/hooks/useTabBarBottomInset';
 import { selectAssignments, updateAssignmentStatus } from '~/store/assignments';
-import {
-  clearTrip,
-  endTrip,
-  markTripArrived,
-  markTripStarted,
-  selectTrip,
-} from '~/store/trip';
+import { clearTrip, endTrip, markTripStarted, selectTrip } from '~/store/trip';
 import { Colors, spacing } from '~/styles';
 import { EScreens } from '~/types/ENavigation';
 import { EAssignmentStatus } from '~/types/IAssignmet';
@@ -70,26 +64,17 @@ export default function TripTab() {
       return;
     }
 
-    if (!trip.started) {
-      dispatch(markTripStarted());
-      dispatch(
-        updateAssignmentStatus({
-          id: trip.assignmentId,
-          status: EAssignmentStatus.OnTheWay,
-        }),
-      );
+    if (trip.started) {
       return;
     }
 
-    if (!trip.arrived && status === EAssignmentStatus.OnTheWay) {
-      dispatch(markTripArrived());
-      dispatch(
-        updateAssignmentStatus({
-          id: trip.assignmentId,
-          status: EAssignmentStatus.ArrivedAtPickup,
-        }),
-      );
-    }
+    dispatch(markTripStarted());
+    dispatch(
+      updateAssignmentStatus({
+        id: trip.assignmentId,
+        status: EAssignmentStatus.OnTheWay,
+      }),
+    );
   };
 
   const handleEndTrip = () => {

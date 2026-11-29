@@ -102,7 +102,7 @@ export default function InboxTab() {
       )}
       <View style={[styles.fab, { bottom: fabBottom }]}>
         <IconButton
-          disabled
+          // disabled
           size={TAB_SCREEN_FAB_SIZE}
           backgroundColor={Colors.blue500}
           accessibilityLabel="Message"

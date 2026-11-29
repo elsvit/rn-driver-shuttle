@@ -59,12 +59,6 @@ export const TripDetails = ({
 }: Props) => {
   const stops = trip.stops ?? [];
   const statusColor = STATUS_COLOR[status];
-  const startLabel = trip.started ? 'Arrived' : 'Start';
-  const arrived =
-    trip.arrived ||
-    status === EAssignmentStatus.ArrivedAtPickup ||
-    status === EAssignmentStatus.InProgress ||
-    status === EAssignmentStatus.Completed;
 
   return (
     <View style={styles.root}>
@@ -114,10 +108,10 @@ export const TripDetails = ({
                 <Button
                   isFullSize
                   bgColor={ButtonColors.Green}
-                  disabled={arrived}
+                  disabled={trip.started}
                   onPress={onStart}
                 >
-                  {startLabel}
+                  Start
                 </Button>
               </View>
             </View>
